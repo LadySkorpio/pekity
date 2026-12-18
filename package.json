@@ -1,0 +1,17 @@
+{
+  "name": "pekity",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Do site fraco ao cliente: prospecção para designers. Corre só neste computador.",
+  "scripts": {
+    "start": "node --no-warnings servidor/index.js",
+    "exemplos": "node --no-warnings servidor/exemplos.js",
+    "demo": "node --no-warnings servidor/demo.js",
+    "test": "node --no-warnings --test testes/*.test.js"
+  },
+  "dependencies": {
+    "playwright": "1.62.1"
+  },
+  "engines": { "node": ">=22.5" }
+}

@@ -1,0 +1,27 @@
+// Um só traço: 24 x 24, 1.75, pontas redondas.
+const D = {
+  hoje: '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15l2 2 4-4"/>',
+  quadro: '<rect x="4" y="4" width="4.5" height="16" rx="1.2"/><rect x="10.2" y="4" width="4.5" height="10" rx="1.2"/><rect x="16.4" y="4" width="4" height="13" rx="1.2"/>',
+  arquivo: '<rect x="3.5" y="4.5" width="17" height="4.5" rx="1.2"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/>',
+  definicoes: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  copiar: '<rect x="8.5" y="8.5" width="11" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6.500a2 2 0 0 0-2 2v7.500a2 2 0 0 0 2 2h2"/>',
+  certo: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+  fora: '<path d="M9 6H6.500A1.500 1.500 0 0 0 5 7.500v10A1.500 1.500 0 0 0 6.500 19h10a1.500 1.500 0 0 0 1.500-1.500V15M13 5h6v6M18.500 5.500L11 13"/>',
+  mais: '<circle cx="5.500" cy="12" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="18.500" cy="12" r=".9"/>',
+  repetir: '<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 4v4h-4"/>',
+  apagar: '<path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.400L17 7M10.500 11v5M13.500 11v5"/>',
+  telemovel: '<rect x="7" y="3.500" width="10" height="17" rx="2.200"/><path d="M11 17.500h2"/>',
+  computador: '<rect x="3.500" y="5" width="17" height="11" rx="1.800"/><path d="M9 20h6M12 16v4"/>',
+  barra: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9.500 5v14"/>',
+  abrir: '<path d="M7 10l5 5 5-5"/>',
+  juntar: '<path d="M12 5.500v13M5.500 12h13"/>',
+  voltar: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  guardar: '<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 19.500h14"/>',
+  marcar: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M12 9v6M9 12h6"/>',
+  imagem: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="M5 17l5-4.500 3 2.500 2.500-2 3.500 3"/>',
+  expandir: '<path d="M14 4h6v6M20 4l-6.500 6.500M10 20H4v-6M4 20l6.500-6.500"/>',
+  recolher: '<path d="M20 10h-6V4M14 10l6.500-6.500M4 14h6v6M10 14l-6.500 6.500"/>',
+  alerta: '<path d="M12 4.500l8.500 14.500h-17zM12 10v4M12 16.600v.1"/>',
+  repor: '<path d="M8 5L4.500 8.500 8 12M4.500 8.500H14a5 5 0 0 1 0 10H8"/>',
+};
+export const icone = (n, t = 20) => `<svg class="icone" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${D[n]}</svg>`;

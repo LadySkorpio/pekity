@@ -1,0 +1,10 @@
+# Os dados de cada pessoa nunca vão para o repositório.
+dados/
+dados-demo/
+lancamentos/
+node_modules/
+pekity-case/
+.DS_Store
+*.log
+.claude/
+.impeccable/

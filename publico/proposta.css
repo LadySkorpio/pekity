@@ -1,0 +1,29 @@
+/* Páginas da proposta: A4 a 595 x 842, as medidas do ficheiro original no Figma. */
+@font-face{font-family:"P Montserrat";src:url("proposta/Montserrat-Medium.ttf");font-weight:500}
+@font-face{font-family:"P Montserrat";src:url("proposta/Montserrat-SemiBold.ttf");font-weight:600}
+@font-face{font-family:"P Montserrat";src:url("proposta/Montserrat-ExtraBold.ttf");font-weight:800}
+@font-face{font-family:"P Open Sans";src:url("proposta/OpenSans-Regular.ttf");font-weight:400}
+@font-face{font-family:"P Open Sans";src:url("proposta/OpenSans-SemiBold.ttf");font-weight:600}
+@font-face{font-family:"P Open Sans";src:url("proposta/OpenSans-Bold.ttf");font-weight:700}
+@font-face{font-family:"P Open Sans";src:url("proposta/OpenSans-ExtraBold.ttf");font-weight:800}
+.pp{position:relative;width:595px;height:842px;overflow:hidden;background:#fafafa;color:#333;font:600 14px/19px "P Open Sans",sans-serif;font-variant-numeric:normal;letter-spacing:0;text-align:left;break-after:page;break-inside:avoid}
+.pp:last-child{break-after:auto}
+.pp *{margin:0;padding:0;box-sizing:border-box}.pp>*{position:absolute}
+.pp .fio{height:5px;background:var(--acento,#3f5fe0)}
+.pp :is(h2,.num){font:800 24px/29px "P Montserrat",sans-serif;letter-spacing:-.015em;white-space:nowrap}
+.pp .num{right:56px}
+.pp h3{width:130px;font:600 14px/17px "P Montserrat",sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#828282}
+.pp .texto,.medir-pp{white-space:pre-wrap;overflow-wrap:anywhere}.pp .texto b{font-weight:700}
+.pp .cinza{color:#828282}.pp .preco{font-family:"P Montserrat",sans-serif;white-space:nowrap}.pp .dir{right:56px;text-align:right}
+.pp .soma{font-weight:800;white-space:nowrap}.pp .soma.prazo{color:#4f4f4f}.pp .soma.valor{font-size:20px;line-height:27px}
+.pp .ola{left:56px;top:59px;font:800 64px/64px "P Montserrat",sans-serif;letter-spacing:-.052em;color:var(--acento,#3f5fe0)}
+.pp .cliente{left:56px;bottom:403.5px;width:490px;font:800 60px/60px "P Montserrat",sans-serif;letter-spacing:-.016em;overflow-wrap:anywhere;text-wrap:balance}
+.pp .servico{left:56px;top:443px;width:483px;font:500 18px/22px "P Montserrat",sans-serif;letter-spacing:-.02em;color:#828282}
+.pp .pe{font-weight:400;font-size:10px;line-height:14px;white-space:nowrap}
+.pp .retrato{border:4px solid var(--acento,#3f5fe0);object-fit:cover;object-position:top}
+.medir-pp{position:absolute;left:-9999px;top:0;visibility:hidden;font:600 14px/19px "P Open Sans",sans-serif;font-variant-numeric:normal}
+.medir-pp.titulo{font:800 60px/60px "P Montserrat",sans-serif;letter-spacing:-.016em;width:490px;text-wrap:balance}
+
+.pp .logo{height:25px;width:auto;max-width:150px;object-fit:contain;object-position:left center}
+.pp .assina{font:800 15px/19px "P Montserrat",sans-serif;letter-spacing:-.01em;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.pp .contactos{right:56px;display:flex;gap:36px}.pp .contactos p{position:static;display:grid;gap:4px}
