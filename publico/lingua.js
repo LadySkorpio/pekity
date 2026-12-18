@@ -16,7 +16,7 @@ const TROCAS = [
   ['como podia ficar', 'como poderia ficar'], ['como podia ser', 'como poderia ser'], ['Querem que envie', 'Querem que eu envie'],
   ['Para vos enviar', 'Para enviar'], ['o que gostavam que', 'o que gostariam que'], ['Estive a ver', 'Estive vendo'],
   ['das fotografias que tiverem', 'das fotos que tiverem'], ['guardem este contacto', 'guardem este contato'],
-  ['Bom dia,', 'Olá,'], ['Agradeço a confiança', 'Obrigada pela confiança'], ['Agradeço a resposta', 'Obrigada pela resposta'],
+  ['Bom dia,', 'Olá,'], 
   ['explico por telefone em dez minutos', 'explico por telefone em dez minutos'],
   // Interface
   ['Ninguém à espera de si.', 'Ninguém esperando por você.'], ['Ninguém à espera hoje', 'Ninguém esperando hoje'],
@@ -43,6 +43,13 @@ const TROCAS = [
   ['rato', 'mouse'], ['Junte-o aqui', 'Adicione aqui'], ['junte-o aqui', 'adicione aqui'], ['Juntar prints', 'Adicionar prints'], ['Juntar o seu nome', 'Adicionar seu nome'],
   ['Juntar etapa', 'Adicionar etapa'], ['Juntar valor', 'Adicionar valor'], ['Juntar aos erros', 'Adicionar aos erros'], ['Junte os negócios', 'Reúna os negócios'],
   ['para juntar o primeiro', 'para adicionar o primeiro'], ['Junta já o primeiro', 'Adicione já o primeiro'],
+  ['Saltar para o conteúdo', 'Pular para o conteúdo'], ['Um retrato ao alto fica melhor', 'Um retrato na vertical fica melhor'],
+  ['à volta da foto', 'em volta da foto'], ['fica a negrito', 'fica em negrito'], ['O resto preenche-se em cada negócio', 'O resto você preenche em cada negócio'],
+  ['Ecrã inteiro', 'Tela cheia'], ['Descarregar PDF', 'Baixar PDF'], ['descarregar', 'baixar'], ['Descarregar', 'Baixar'],
+  ['a ligação não é segura', 'a conexão não é segura'], ['sem ligação para chamada', 'sem link para ligar'], ['Ligações', 'Links'], ['ligações', 'links'], ['ligação', 'link'],
+  ['Erros a referir', 'Erros a mencionar'], ['preciso de saber', 'preciso saber'], ['assinalar um sítio', 'marcar um ponto'], ['para aqui', 'para cá'],
+  ['Os negócios que vê são', 'Os negócios que você vê são'], ['custa a ler', 'é difícil de ler'], ['Desporto', 'Esportes'], ['Automóvel', 'Automotivo'],
+  ['Juntar', 'Adicionar'], ['juntar', 'adicionar'], ['Escreva como se apresenta numa frase', 'Escreva como você se apresenta em uma frase'],
   ['Pode mudar', 'Você pode mudar'], ['Antes de começar, três passos rápidos para a proposta sair com o seu nome', 'Antes de começar, três passos rápidos para a proposta sair com seu nome'],
   ['Fazer depois', 'Fazer depois'], ['Apagam-se com um clique', 'Dá para apagar com um clique'], ['Tudo pronto', 'Tudo pronto'],
 ].sort((a, b) => b[0].length - a[0].length);

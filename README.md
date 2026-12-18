@@ -36,15 +36,36 @@ Funciona só no seu computador. Não tem conta, não envia mensagens por si e n�
 
 ## Descarregar e instalar
 
-1. Em [**Releases**](../../releases), descarregue `pekity-…-mac-apple-silicon.zip` (Macs com chip M1, M2, M3, M4 ou mais recente) e abra o ficheiro: aparece a **pekity**.
+Precisa de um Mac com chip Apple (M1, M2, M3, M4 ou mais recente) e macOS 13 Ventura ou mais recente. Não precisa de instalar mais nada: a app já traz tudo o que usa.
+
+> Não sabe que chip tem? Menu  → **Sobre este Mac**. Se aparecer "Processador Intel", esta versão ainda não serve no seu Mac.
+
+1. Em [**Releases**](../../releases), descarregue `pekity-…-mac-apple-silicon.zip` e abra o ficheiro: aparece a **pekity**.
 2. Arraste a **pekity** para a pasta **Aplicações**.
-3. **Na primeira vez**, o Mac avisa que não consegue verificar a app. É normal: a Pekity é gratuita e não está registada na Apple (custa 99 dólares por ano). Para a abrir:
-   - **macOS 15 Sequoia ou mais recente:** tente abrir a pekity e feche o aviso. Vá a **Definições do Sistema → Privacidade e Segurança**, desça até "pekity foi bloqueada" e carregue em **Abrir na mesma**. Confirme com a sua palavra-passe.
-   - **macOS 13 ou 14:** clique na pekity com o botão direito (ou Control + clique), escolha **Abrir** e depois **Abrir** outra vez.
+3. Abra a **pekity**.
 
-   Depois disso, abre normalmente, como qualquer outra app.
+### O aviso da primeira abertura
 
-Precisa de macOS 13 Ventura ou mais recente. Não precisa de instalar mais nada: a app já traz tudo o que usa.
+Na primeira vez, o Mac mostra **"O item pekity.app não foi aberto"** (ou "A Apple não pôde verificar…"). É normal: a Pekity é gratuita e não está registada na Apple, que cobra 99 dólares por ano. Não quer dizer que tenha algum problema.
+
+**No macOS 15 Sequoia ou mais recente:**
+
+1. No aviso, carregue em **OK**. *Não* escolha "Mover para o Lixo".
+2. Abra as definições do Mac: menu  → **Definições do Sistema** (no Brasil: **Ajustes do Sistema**).
+3. Na barra lateral, escolha **Privacidade e Segurança**.
+4. Desça até à secção **Segurança**. Aparece uma frase a dizer que a "pekity.app" foi bloqueada. Ao lado, carregue em **Abrir na mesma** (no Brasil: **Abrir Mesmo Assim**).
+5. Confirme com a palavra-passe do Mac ou o Touch ID.
+6. Abra a **pekity** outra vez. Se aparecer mais um aviso, escolha de novo **Abrir na mesma** / **Abrir Mesmo Assim**.
+
+O botão só aparece durante cerca de uma hora depois de tentar abrir a app. Se não o vir, abra a pekity de novo, carregue em OK e volte a Privacidade e Segurança.
+
+**No macOS 13 ou 14:** clique na pekity com o botão direito (ou Control + clique), escolha **Abrir** e depois **Abrir** outra vez.
+
+Só é preciso fazer isto uma vez. Daí em diante, a Pekity abre como qualquer outra app.
+
+### Atualizar para uma versão nova
+
+Feche a Pekity (⌘Q), descarregue o zip novo e arraste a **pekity** para Aplicações, substituindo a antiga. Os seus dados ficam fora da app, por isso não se perdem. O Mac pode voltar a mostrar o aviso: siga os mesmos passos.
 
 ### Primeira abertura
 
@@ -56,7 +77,7 @@ Três passos rápidos, para a proposta sair com o seu nome:
 2. **A sua marca:** logótipo, cor e foto. Ao lado vê a proposta a mudar.
 3. **Textos da proposta:** quem é e como trabalha, os termos e condições (já trazem um ponto de partida) e os contactos do rodapé.
 
-No fim, escolhe começar com **exemplos inventados**, para ver cada etapa a funcionar, ou com a lista vazia. Os exemplos apagam-se com um clique. Pode saltar a marca e os textos e preenchê-los mais tarde em **Definições**.
+No fim, escolhe começar com **exemplos inventados**, para ver cada etapa a funcionar, ou com a lista vazia. Os exemplos apagam-se com um clique. Pode saltar a marca e os textos e preenchê-los mais tarde em **Definições** (no Brasil, **Configurações**).
 
 ---
 

@@ -366,7 +366,7 @@ const alternarDef = (k, opcoes, rotulo) => `<div class="campo"><span id="r-${k}"
 const camposVoce = (erro = '') => `${campoDef('nome', 'O seu nome', 'autocomplete="name" maxlength="80" placeholder="Ana Costa"', 'Assina as mensagens e aparece na proposta.', erro)}
   ${campoDef('profissao', 'O que faz', 'maxlength="80" placeholder="designer de sites"', `<span id="frase-oficio">${esc(fraseOficio())}</span>`)}`;
 // A frase com que a primeira mensagem apresenta quem a escreve.
-const fraseOficio = () => { const nome = S.definicoes.nome.trim() || 'Ana Costa'; const of = S.definicoes.profissao.trim().replace(/[.\s]+$/, '') || 'designer de sites'; return `Entra na primeira mensagem: “Sou ${nome}, ${of}.”`; };
+const fraseOficio = () => { const nome = S.definicoes.nome.trim() || 'Ana Costa'; const of = S.definicoes.profissao.trim().replace(/[.\s]+$/, '') || 'designer de sites'; return `Escreva como se apresenta numa frase. Fica assim na primeira mensagem: “Sou ${nome}, ${of}.”`; };
 const camposProposta = () => `${imagemDef('logo')}${corDef()}${imagemDef('foto')}
   ${textoDef('bio', 'Quem é e como trabalha', 'A última página da proposta: como trabalha e o que a distingue. **Assim** fica a negrito.', 'maxlength="8000" placeholder="Desenho sites para pequenos negócios…"')}
   ${textoDef('termos', 'Termos e condições', 'Pagamento, direitos, revisões. Fica igual em todas as propostas.', 'maxlength="8000"')}
@@ -493,7 +493,7 @@ function desenhar() {
   const vd = $('.visor[data-rolo]'); if (vd && visorAntes?.chave === vd.dataset.rolo) vd.scrollTop = visorAntes.topo * vd.scrollHeight;
   const id = $('.ficha')?.dataset.id; const n = id && negocio(id);
   document.title = n && r.id ? `${n.nome} · pekity` : `${{ hoje: 'Hoje', negocios: 'Prospeções', arquivo: 'Arquivo', definicoes: 'Definições' }[r.vista]} · pekity`;
-  traduzir($('#barra')); traduzir($('#vista')); document.title = t(document.title);
+  traduzir($('a.saltar')); traduzir($('#barra')); traduzir($('#vista')); document.title = t(document.title);
   ajustarTextos(); atualizarPrevia(); if ($('.amostra')) { medidorAmostra.disconnect(); medidorAmostra.observe($('.amostra').firstElementChild); if (!S.amostra) atualizarAmostra(); }
   if (n && !S.eventos[n.id]) api('GET', `/negocios/${n.id}`).then((x) => { receber(x); desenhar(); }).catch(() => {});
   if (mudou && ultima && !larga()) scrollTo(0, 0);
