@@ -4,7 +4,7 @@
 
 **Encontrar clientes para o seu trabalho de design, um negócio de cada vez.**
 
-A Pekity é uma app de Mac gratuita para designers que procuram clientes entre pequenos negócios com sites fracos. Junta tudo num só sítio: o site guardado, os erros que marcou, a mensagem para enviar, o dia de voltar a escrever e a proposta em PDF com a sua marca.
+A Pekity é uma app gratuita para Mac e Windows, feita para designers que procuram clientes entre pequenos negócios com sites fracos. Junta tudo num só sítio: o site guardado, os erros que marcou, a mensagem para enviar, o dia de voltar a escrever e a proposta em PDF com a sua marca.
 
 Funciona só no seu computador. Não tem conta, não envia mensagens por si e não manda os seus dados para lado nenhum.
 
@@ -36,6 +36,10 @@ Funciona só no seu computador. Não tem conta, não envia mensagens por si e n�
 
 ## Descarregar e instalar
 
+Há uma versão para Mac e outra para Windows. Escolha a do seu computador em [**Releases**](../../releases).
+
+### No Mac
+
 Precisa de um Mac com chip Apple (M1, M2, M3, M4 ou mais recente) e macOS 13 Ventura ou mais recente. Não precisa de instalar mais nada: a app já traz tudo o que usa.
 
 > Não sabe que chip tem? Menu  → **Sobre este Mac**. Se aparecer "Processador Intel", esta versão ainda não serve no seu Mac.
@@ -44,7 +48,7 @@ Precisa de um Mac com chip Apple (M1, M2, M3, M4 ou mais recente) e macOS 13 Ven
 2. Arraste a **pekity** para a pasta **Aplicações**.
 3. Abra a **pekity**.
 
-### O aviso da primeira abertura
+#### O aviso da primeira abertura no Mac
 
 Na primeira vez, o Mac mostra **"O item pekity.app não foi aberto"** (ou "A Apple não pôde verificar…"). É normal: a Pekity é gratuita e não está registada na Apple, que cobra 99 dólares por ano. Não quer dizer que tenha algum problema.
 
@@ -63,9 +67,25 @@ O botão só aparece durante cerca de uma hora depois de tentar abrir a app. Se 
 
 Só é preciso fazer isto uma vez. Daí em diante, a Pekity abre como qualquer outra app.
 
-### Atualizar para uma versão nova
+#### Atualizar no Mac
 
 Feche a Pekity (⌘Q), descarregue o zip novo e arraste a **pekity** para Aplicações, substituindo a antiga. Os seus dados ficam fora da app, por isso não se perdem. O Mac pode voltar a mostrar o aviso: siga os mesmos passos.
+
+### No Windows
+
+Precisa do Windows 10 ou 11 (64 bits) e do Microsoft Edge, que já vem com o Windows. Se tiver tirado o Edge, serve o Google Chrome.
+
+1. Em [**Releases**](../../releases), descarregue `pekity-…-windows-x64.zip`.
+2. Clique no zip com o botão direito, escolha **Extrair tudo…** e guarde a pasta **Pekity** onde quiser, por exemplo em Documentos.
+3. Abra a pasta e dê dois cliques em **Pekity.exe**.
+
+Na primeira vez, o Windows pode mostrar **"O Windows protegeu o PC"**. É normal: a Pekity é gratuita e não está registada na Microsoft. Clique em **Mais informações** e depois em **Executar mesmo assim**. Só é preciso fazer isto uma vez.
+
+A Pekity abre numa janela própria e passa a aparecer no **menu Iniciar**. Para a fixar na barra de tarefas, clique com o botão direito em Pekity no menu Iniciar e escolha **Afixar na barra de tarefas**. Não separe o `Pekity.exe` da pasta `app`, que está ao lado.
+
+#### Atualizar no Windows
+
+Feche a Pekity, descarregue o zip novo e extraia-o por cima da pasta antiga. Os seus dados ficam fora dessa pasta, por isso não se perdem.
 
 ### Primeira abertura
 
@@ -83,16 +103,18 @@ No fim, escolhe começar com **exemplos inventados**, para ver cada etapa a func
 
 ## Os seus dados
 
-- Ficam só neste Mac, em `~/Library/Application Support/Pekity`: a base de dados, os sites guardados, a sua foto e o seu logótipo.
+- Ficam só no seu computador: a base de dados, os sites guardados, a sua foto e o seu logótipo.
+  - **Mac:** `~/Library/Application Support/Pekity`. No Finder, use **Ir → Ir para a pasta…** e cole o caminho.
+  - **Windows:** `%LOCALAPPDATA%\Pekity`. Cole o caminho na barra de endereço do Explorador de Ficheiros.
 - Uma nova versão da app não lhes toca.
-- **Cópia de segurança:** feche a Pekity e copie essa pasta. No Finder, use **Ir → Ir para a pasta…** e cole o caminho.
+- **Cópia de segurança:** feche a Pekity e copie essa pasta.
 - A Pekity só vai à internet para abrir os sites que juntar. Não envia mensagens: copia o texto, e é a pessoa que o envia pelo seu e-mail ou Instagram.
 
 ---
 
 ## Para quem programa
 
-A Pekity é Node 22 sem framework, com `node:sqlite` para os dados, Playwright (Chromium) para guardar os sites e HTML, CSS e JavaScript simples no navegador. A app de Mac é uma janela em Swift (WKWebView) que abre o servidor local.
+A Pekity é Node 22 sem framework, com `node:sqlite` para os dados, Playwright (Chromium) para guardar os sites e HTML, CSS e JavaScript simples no navegador. A app de Mac é uma janela em Swift (WKWebView) que abre o servidor local. A de Windows é o Node oficial com um lançador embutido, que abre o servidor no mesmo processo e mostra a interface numa janela do Edge (ou do Chrome); as análises usam esse mesmo navegador.
 
 ```bash
 npm install
@@ -106,6 +128,7 @@ npm test
 - `publico/`: a interface. `lingua.js` faz a passagem para português do Brasil.
 - `app-mac/construir.sh`: app de Mac que usa a pasta do projeto (para desenvolver).
 - `app-mac/empacotar.sh`: a app para descarregar, com o Node, o código e o navegador lá dentro. Gera um `.zip` em `lancamentos/` para a arquitetura do Mac onde corre.
+- `app-windows/empacotar.mjs`: a app para Windows. Recebe o `node.exe` oficial para Windows x64 (da mesma versão do Node que corre o script) e gera o `.zip` em `lancamentos/`. Funciona a partir de um Mac.
 - `PRODUCT.md` e `DESIGN.md`: para quem é, como pensa, como se desenha.
 
 A variável `PEKITY_DADOS` escolhe outra pasta de dados.

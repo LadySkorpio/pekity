@@ -41,7 +41,7 @@ O percurso começa antes de existir um cliente. A ferramenta guarda o site do ne
 
 ## Brand Commitments
 - Nome: Pekity (lê-se "pé-qui-ti"), escolhido pela autora a 15 dez 2026. Nome inventado, a partir do fim de "prospect"; substitui o provisório Angaria. Nesse dia pekity.com estava livre; falta registar o domínio e consultar as marcas (INPI, TMview).
-- Os dados ficam em `pekity.db`, dentro de `~/Library/Application Support/Pekity` na app de Mac ou de `dados/` a partir do código (a variável `PEKITY_DADOS` escolhe outra pasta). Uma base antiga `angaria.db` muda de nome sozinha.
+- Os dados ficam em `pekity.db`, dentro de `~/Library/Application Support/Pekity` na app de Mac, de `%LOCALAPPDATA%\Pekity` na de Windows, ou de `dados/` a partir do código (a variável `PEKITY_DADOS` escolhe outra pasta). Uma base antiga `angaria.db` muda de nome sozinha.
 - Interface em português europeu, tratamento por "tu" evitado: frases neutras e directas.
 
 ## Evidence on Hand

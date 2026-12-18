@@ -54,6 +54,9 @@ export async function criarExemplos(aviso) {
 
 // Pela linha de comandos: npm run exemplos
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  if (!(await criarExemplos((nome) => console.log('+', nome)))) console.log('Já existem negócios: os exemplos só entram numa base vazia.');
-  await fechar(); d.fecharDados();
+  // Sem await no topo do módulo: a app de Windows carrega o servidor com require().
+  criarExemplos((nome) => console.log('+', nome)).then(async (feito) => {
+    if (!feito) console.log('Já existem negócios: os exemplos só entram numa base vazia.');
+    await fechar(); d.fecharDados();
+  });
 }

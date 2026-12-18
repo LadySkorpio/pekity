@@ -19,7 +19,9 @@ export class AnaliseImpossivel extends Error {}
 
 let navegador = null;
 export async function abrir() {
-  if (!navegador?.isConnected()) navegador = await chromium.launch();
+  // No Windows, a app usa o Edge (ou o Chrome) que já está no computador, em vez de trazer um navegador próprio.
+  const proprio = process.env.PEKITY_NAVEGADOR;
+  if (!navegador?.isConnected()) navegador = await chromium.launch(proprio ? { executablePath: proprio } : {});
   return navegador;
 }
 export async function fechar() { await navegador?.close(); navegador = null; }

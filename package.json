@@ -1,6 +1,6 @@
 {
   "name": "pekity",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Do site fraco ao cliente: prospecção para designers. Corre só neste computador.",
@@ -13,5 +13,10 @@
   "dependencies": {
     "playwright": "1.62.1"
   },
-  "engines": { "node": ">=22.5" }
+  "engines": {
+    "node": ">=22.5"
+  },
+  "devDependencies": {
+    "resedit": "3.1.1"
+  }
 }
