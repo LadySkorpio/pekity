@@ -14,15 +14,17 @@ Funciona só no seu computador. Não tem conta, não envia mensagens por si e n�
 
 ## O que faz
 
-**1. Guarda o site do negócio.** Cola o endereço e, em cerca de 15 segundos, a Pekity guarda a página inicial inteira, em computador e telemóvel, com a data. Mede também o básico (se tem HTTPS, se se lê bem no telemóvel, se o texto é pequeno demais) e sugere, sem decidir por si.
+**1. Guarda o site ou a rede social do negócio.** Cola o endereço e, em cerca de 15 segundos, a Pekity guarda a página inicial inteira, em computador e telemóvel, com a data. Mede também o básico (se tem HTTPS, se se lê bem no telemóvel, se o texto é pequeno demais) e sugere, sem decidir por si.
 
 O negócio só tem Instagram, Facebook, TikTok ou LinkedIn? Cola o endereço do perfil. As redes sociais não deixam programas abrir os perfis, por isso a Pekity guarda o perfil e mostra como colar um print. A mensagem fala da rede certa (“Estive a ver o vosso Instagram…”).
 
 <img src="docs/site-marcado.png" alt="A ficha de um restaurante, com o site no telemóvel e um botão cortado marcado a vermelho" width="900">
 
-**2. Marca o que pode melhorar, com o seu olhar.** Design, fotos, textos, ligação às redes sociais: arrasta sobre o site e escreve o que viu. Cada erro fica com a imagem recortada, pronta a anexar.
+<img src="docs/rede-social.png" alt="A ficha de uma loja que só tem Instagram: os três passos para colar um print do perfil e o print já colado, com a nota sobre as fotos do feed" width="900">
 
-**3. Escreve a primeira mensagem.** O texto parte dos erros que escolheu e muda com eles. Copia, envia pelo seu e-mail ou Instagram e marca como enviada: a Pekity agenda o dia de voltar a escrever.
+**2. Marca o que pode melhorar, com o seu olhar.** Design, fotos, textos, ligação às redes sociais: arrasta sobre o site ou cola um print e escreve o que viu. Cada erro fica com a imagem recortada, pronta a anexar, e cada print diz de onde é (site, Instagram, Facebook, Google…).
+
+**3. Escreve a primeira mensagem.** O texto parte dos erros que escolheu, muda com eles e oferece o seu trabalho: uma imagem do site, uma ideia para o feed, um exemplo com fotos profissionais… Copia, envia pelo seu e-mail ou Instagram e marca como enviada: a Pekity agenda o dia de voltar a escrever.
 
 <img src="docs/mensagem.png" alt="A mensagem sugerida a partir do erro marcado, com a imagem do erro ao lado" width="900">
 
@@ -30,7 +32,7 @@ O negócio só tem Instagram, Facebook, TikTok ou LinkedIn? Cola o endereço do 
 
 <img src="docs/prospecoes.png" alt="O quadro de prospeções com as cinco etapas" width="900">
 
-**5. Faz a proposta em PDF, com a sua marca.** Capa, apresentação, prazos e valores, termos e uma página sobre si, com o seu logótipo, a sua cor e a sua foto. Vê como fica enquanto escreve.
+**5. Faz a proposta em PDF, com a sua marca.** Começa no serviço do seu trabalho (site, identidade visual, redes sociais, fotografia, UX/UI ou desenvolvimento web). Capa, apresentação, prazos e valores, termos e uma página sobre si, com o seu logótipo, a sua cor e a sua foto. Vê como fica enquanto escreve.
 
 <img src="docs/proposta.png" alt="A proposta a ser preenchida, com a pré-visualização da capa ao lado" width="900">
 
@@ -91,7 +93,7 @@ Feche a Pekity, descarregue o zip novo e extraia-o por cima da pasta antiga. Os 
 
 ### Primeira abertura
 
-<img src="docs/primeira-abertura.png" alt="A primeira abertura, no passo A sua marca, com a proposta de exemplo ao lado" width="900">
+<img src="docs/primeira-abertura.png" alt="O primeiro ecrã: onde trabalha (Portugal ou Brasil) e qual é o seu trabalho principal, com sete opções" width="700">
 
 Primeiro, escolhe onde trabalha (Portugal ou Brasil) e o seu **trabalho principal**: design de sites, desenvolvimento web, social media, fotografia, identidade visual, product design ou outro. A Pekity adapta-se a ele:
 
