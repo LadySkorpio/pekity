@@ -1,5 +1,5 @@
 // Faz o zip da Pekity para Windows (64 bits), a partir de um Mac ou de qualquer outro sistema.
-// Correr: node app-windows/empacotar.mjs <caminho do node.exe oficial para Windows x64>
+// Correr: node app-windows/empacotar.mjs [caminho do node.exe oficial para Windows x64]
 //
 // O Pekity.exe é o node.exe oficial com três mudanças:
 //  1. leva o lancador.cjs embutido (Single Executable Application do Node);
@@ -12,7 +12,9 @@ import * as ResEdit from 'resedit';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url)); const RAIZ = path.join(AQUI, '..');
 const versao = JSON.parse(fs.readFileSync(path.join(RAIZ, 'package.json'), 'utf8')).version;
-const NODE_EXE = process.argv[2] || process.env.PEKITY_NODE_WIN;
+// Por omissão, o node.exe da mesma versão do Node local, guardado em ~/Library/Caches/pekity-windows/.
+const GUARDADO = path.join(os.homedir(), 'Library', 'Caches', 'pekity-windows', `node-${process.version}-win-x64`, 'node.exe');
+const NODE_EXE = process.argv[2] || process.env.PEKITY_NODE_WIN || GUARDADO;
 if (!NODE_EXE || !fs.existsSync(NODE_EXE)) { console.error('Indique o node.exe para Windows: node app-windows/empacotar.mjs <node.exe>'); process.exit(1); }
 
 const exe = ResEdit.NtExecutable.from(fs.readFileSync(NODE_EXE), { ignoreCert: true }); // tira a assinatura da OpenJS, que deixaria de valer
