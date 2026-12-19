@@ -62,7 +62,7 @@ function atalho() {
   const marca = path.join(DADOS, 'atalho.txt');
   try { if (fs.existsSync(lnk) && fs.readFileSync(marca, 'utf8') === process.execPath) return; } catch {}
   const ps = '$s = (New-Object -ComObject WScript.Shell).CreateShortcut($env:PEKITY_LNK); $s.TargetPath = $env:PEKITY_EXE;'
-    + ' $s.WorkingDirectory = $env:PEKITY_PASTA; $s.IconLocation = "$env:PEKITY_EXE,0"; $s.Description = "Prospeção de clientes para designers"; $s.Save()';
+    + ' $s.WorkingDirectory = $env:PEKITY_PASTA; $s.IconLocation = "$env:PEKITY_EXE,0"; $s.Description = "Prospeção de clientes para profissionais criativos"; $s.Save()';
   spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden', '-Command', ps],
     { env: { ...process.env, PEKITY_LNK: lnk, PEKITY_EXE: process.execPath, PEKITY_PASTA: RAIZ }, windowsHide: true, stdio: 'ignore' })
     .on('exit', (c) => { if (c === 0) fs.writeFileSync(marca, process.execPath); }).on('error', (e) => escrever('atalho:', e.message));

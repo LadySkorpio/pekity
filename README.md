@@ -2,9 +2,9 @@
 
 # Pekity
 
-**Encontrar clientes para o seu trabalho de design, um negócio de cada vez.**
+**Encontrar clientes para o seu trabalho, um negócio de cada vez.**
 
-A Pekity é uma app gratuita para Mac e Windows, feita para designers que procuram clientes entre pequenos negócios com sites fracos. Junta tudo num só sítio: o site guardado, os erros que marcou, a mensagem para enviar, o dia de voltar a escrever e a proposta em PDF com a sua marca.
+A Pekity é uma app gratuita para Mac e Windows, feita para profissionais criativos (design, desenvolvimento, social media e fotografia) que procuram clientes entre pequenos negócios com sites fracos. Junta tudo num só sítio: o site guardado, os erros que marcou, a mensagem para enviar, o dia de voltar a escrever e a proposta em PDF com a sua marca.
 
 Funciona só no seu computador. Não tem conta, não envia mensagens por si e não manda os seus dados para lado nenhum.
 
@@ -93,7 +93,7 @@ Feche a Pekity, descarregue o zip novo e extraia-o por cima da pasta antiga. Os 
 
 Três passos rápidos, para a proposta sair com o seu nome:
 
-1. **Sobre si:** o seu nome e o que faz ("designer de sites", "designer de marcas"…). Entram na primeira mensagem.
+1. **Sobre si:** o seu nome e o que faz ("designer de sites", "fotógrafa de produto", "social media", "desenvolvedor web"…). Entram na primeira mensagem.
 2. **A sua marca:** logótipo, cor e foto. Ao lado vê a proposta a mudar.
 3. **Textos da proposta:** quem é e como trabalha, os termos e condições (já trazem um ponto de partida) e os contactos do rodapé.
 

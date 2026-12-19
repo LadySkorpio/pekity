@@ -43,7 +43,7 @@ const [maj, min, pat] = versao.split('.').map(Number);
 for (const l of info.getAllLanguagesForStringValues()) {
   for (const k of Object.keys(info.getStringValues(l))) info.removeStringValue(l, k);
   info.setStringValues(l, { CompanyName: 'Pekity', FileDescription: 'Pekity', ProductName: 'Pekity', InternalName: 'Pekity', OriginalFilename: 'Pekity.exe',
-    LegalCopyright: 'Licença MIT', Comments: 'Prospeção de clientes para designers. Feita com Node.js.' });
+    LegalCopyright: 'Licença MIT', Comments: 'Prospeção de clientes para profissionais criativos. Feita com Node.js.' });
   info.setFileVersion(maj, min, pat, 0, l.lang); info.setProductVersion(maj, min, pat, 0, l.lang);
 }
 info.outputToResourceEntries(res.entries);

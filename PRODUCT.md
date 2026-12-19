@@ -12,7 +12,7 @@ delegated: aplicação local em Node (sem framework), SQLite incluído no Node p
 ## Users
 Primeira utilizadora: a própria autora, designer com cerca de dez anos de experiência, que trabalha sozinha. Hoje controla tudo no Notion e angaria clientes por prospecção: procura negócios com sites mal feitos e envia uma proposta de site novo.
 
-Público previsto depois: designers freelancers que prospectam negócios locais, em português (Portugal e Brasil).
+Público da versão gratuita: profissionais criativos que trabalham por conta própria e prospetam negócios locais (designers, desenvolvedores, social media e fotógrafos), em português (Portugal e Brasil). Os textos da app não assumem profissão nem género, e motivam nos momentos que pesam: começar, receber resposta, fechar cliente e arquivar um "não".
 
 ## Product Purpose
 Reunir num só lugar o percurso que vai do site fraco ao cliente: guardar o negócio, ver o que está mal no site, escrever a mensagem, acompanhar a resposta e, mais tarde, propor e gerir o projeto.

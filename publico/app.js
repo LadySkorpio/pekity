@@ -6,7 +6,7 @@ import { sugerir } from './mensagens.js';
 import { propostaDe, pontoDePartida, mudarCliente, paginasDaProposta, emFalta, numero, quantia, somaDe, MOEDAS, TERMOS_BASE, TERMOS_BASE_BR } from './proposta.js';
 
 const ETAPAS = ['', 'A contactar', 'Enviado', 'Respondeu', 'Proposta', 'Fechado'];
-const VAZIAS = ['', 'Cole o endereço de um site para juntar o primeiro.', 'Quem já recebeu uma mensagem fica aqui.', 'Arraste para aqui quem respondeu.', 'Arraste para aqui quem recebeu uma proposta.', 'Arraste para aqui quem fechou negócio.'];
+const VAZIAS = ['', 'Cole o endereço de um site para juntar o primeiro.', 'Quem já recebeu uma mensagem fica aqui.', 'Arraste para aqui quem respondeu.', 'Arraste para aqui quem recebeu uma proposta.', 'O seu primeiro cliente vai aparecer aqui.'];
 const $ = (s, e = document) => e.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const S = { negocios: [], definicoes: { nome: '', dias: 4, meta: 10, profissao: '', foto: '', logo: '', cor: '#3f5fe0', bio: '', termos: '', site: '', email: '', telefone: '', moeda: '€', lingua: 'pt-PT', configurado: false }, eventos: {}, provas: {}, carregado: false, erroCampo: '', semSite: false, novo: '', areaNova: '', areaAlvo: null, ecra: 'computador', versao: {}, aba: {}, marca: null, grande: false, aceso: null, copiada: null, novaPeca: null, previa: {}, aGerar: false, confirmar: false };
@@ -113,7 +113,7 @@ function vistaHoje(r) {
   const g = grupos(); const conta = g.atrasados.length + g.hoje.length;
   const aberto = negocio(r.id); const comPlano = !aberto && larga();
   const bloco = (t, l) => (l.length ? `<section><h2>${t}</h2><ul>${l.map((n) => linha(n, aberto?.id === n.id, 'hoje')).join('')}</ul></section>` : '');
-  const d = new Date(); const titulo = !S.negocios.length ? 'Bom começo' : conta === 0 ? 'Ninguém à espera hoje' : conta === 1 ? '1 contacto para hoje' : `${conta} contactos para hoje`;
+  const d = new Date(); const titulo = !S.negocios.length ? 'O primeiro cliente começa aqui' : conta === 0 ? 'Dia livre para novos clientes' : conta === 1 ? '1 contacto para hoje' : `${conta} contactos para hoje`;
   return `<div class="duas ${r.id ? 'com-ficha' : ''}"><div class="lista">${comPlano ? '<h2 class="agenda">Agenda</h2>' : `<h1>${titulo}</h1>${adicionar()}`}
     ${bloco('Atrasados', g.atrasados)}${bloco(`Hoje, ${semana(d)} ${d.getDate()}`, g.hoje)}${bloco('A seguir', g.seguir)}${bloco('Sem data', g.semData)}
     ${!ativos().length ? '<p class="vazio">Cole o endereço de um negócio com um site fraco. A Pekity guarda a página inicial inteira, para marcar por cima o que está mal e escrever a primeira mensagem.</p>' : ''}</div>
@@ -133,10 +133,10 @@ function plano(g) {
   const primeiras = g.vence.filter((n) => n.etapa === 1);
   const porEnviar = ativos().filter((n) => n.etapa === 1).length; const feitos = daSemana();
   // Cada frase na sua linha.
-  const frase = responder.length ? [`${responder.length === 1 ? 'Uma pessoa respondeu' : `${responder.length} pessoas responderam`}.`, `Comece por ${responder.length === 1 ? 'ela' : 'elas'}.`]
+  const frase = responder.length ? [`${responder.length === 1 ? 'Uma pessoa respondeu' : `${responder.length} pessoas responderam`}!`, `Comece por ${responder.length === 1 ? 'ela' : 'elas'}.`]
     : seguir.length ? [`${contar(seguir.length, 'contacto', 'contactos')} à espera de seguimento.`]
       : primeiras.length ? [`${contar(primeiras.length, 'primeira mensagem', 'primeiras mensagens')} por enviar.`]
-        : ['Ninguém à espera de si.', 'Comece uma nova prospeção.'];
+        : ['Vamos conquistar o próximo cliente?', 'Há negócios à espera de si.'];
   const meta = S.definicoes.meta || 10;
   // Uma só fila, pela ordem certa; o resto fica na agenda, para o campo dos novos estar sempre à vista.
   const fila = [...responder, ...seguir, ...primeiras]; const mostrar = 4;
@@ -145,9 +145,9 @@ function plano(g) {
   const proximo = g.seguir[0];
   const pontos = meta <= 20 ? `<span class="pontos-p" aria-hidden="true">${Array.from({ length: meta }, (_, i) => `<i class="${i < feitos ? 'cheio' : ''}"></i>`).join('')}</span>` : '';
   const novos = `<section class="novos-p ${passos.length ? '' : 'primeiro'}">
-    <div class="topo-p"><h3>Nova prospeção</h3><p class="meta-p">${pontos}<span>Esta semana: <b>${feitos} de ${meta}</b>${feitos >= meta ? '. Meta cumprida' : ''}</span></p></div>
+    <div class="topo-p"><h3>Nova prospeção</h3><p class="meta-p">${pontos}<span>Esta semana: <b>${feitos} de ${meta}</b>${feitos >= meta ? '. Meta cumprida. Bom trabalho!' : ''}</span></p></div>
     ${adicionar()}
-    <p class="dica">${porEnviar ? `${contar(porEnviar, 'negócio espera', 'negócios esperam')} pela primeira mensagem. ` : 'Não há ninguém à espera da primeira mensagem. '}Cada cliente começa aqui.</p></section>`;
+    <p class="dica">${porEnviar ? `${contar(porEnviar, 'negócio espera', 'negócios esperam')} pela primeira mensagem. ` : ''}${porEnviar ? 'Cada cliente começa aqui.' : 'Cada negócio que guarda pode ser o próximo cliente.'}</p></section>`;
   return `<div class="plano"><p class="data-p">${semana(new Date())}, ${diaMes(new Date())}</p><h1>${frase.map((f) => `<span>${esc(f)}</span>`).join(' ')}</h1>${!passos.length && proximo ? `<p class="sub-p">O próximo contacto é ${esc(quando(proximo.proxima_data))}.</p>` : ''}
     <div class="passos-p">${passos.length ? passos.join('') + novos : novos}</div></div>`;
 }
@@ -333,7 +333,7 @@ async function descarregarProposta(n) {
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erro || 'Não foi possível criar o PDF.');
     const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = `Proposta ${p.cliente.trim().replace(/[\\/:*?"<>|]+/g, '-')}.pdf`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     receber(await api('GET', `/negocios/${n.id}`)); const m = negocio(n.id);
-    if (m.etapa < 4) avisar('Proposta guardada em PDF', () => mudarEtapa(negocio(n.id), 4), false, 'Passar para Proposta'); else avisar('Proposta guardada em PDF');
+    if (m.etapa < 4) avisar('Proposta guardada em PDF. Boa sorte!', () => mudarEtapa(negocio(n.id), 4), false, 'Passar para Proposta'); else avisar('Proposta guardada em PDF. Boa sorte!');
   } catch (e) { falha(e instanceof TypeError ? new Error('A Pekity foi fechada neste computador. Abra-a de novo e recarregue a página.') : e); } finally { S.aGerar = false; desenhar(); }
 }
 
@@ -363,14 +363,24 @@ function corDef() {
     <small class="${contraste(c) < 3 ? 'aviso-cor' : ''}" data-aviso-cor>${contraste(c) < 3 ? 'Esta cor fica clara no papel: o “Olá!” da capa vai ler-se mal. Escolha uma mais escura.' : 'Nos traços, no “Olá!” da capa e à volta da foto.'}</small></fieldset>`;
 }
 const alternarDef = (k, opcoes, rotulo) => `<div class="campo"><span id="r-${k}">${rotulo}</span><div class="alternar" role="group" aria-labelledby="r-${k}">${opcoes.map(([v, t]) => `<button type="button" data-a="def-opcao" data-k="${k}" data-v="${v}" data-foco="def-${k}-${v}" aria-pressed="${S.definicoes[k] === v}">${t}</button>`).join('')}</div></div>`;
-const camposVoce = (erro = '') => `${campoDef('nome', 'O seu nome', 'autocomplete="name" maxlength="80" placeholder="Ana Costa"', 'Assina as mensagens e aparece na proposta.', erro)}
-  ${campoDef('profissao', 'O que faz', 'maxlength="80" placeholder="designer de sites"', `<span id="frase-oficio">${esc(fraseOficio())}</span>`)}`;
+// Exemplos do perfil: um por abertura, para designers, fotógrafos, social media e programadores se reverem.
+const EXEMPLOS = [
+  ['Ana Costa', 'designer de sites', 'Desenho sites para pequenos negócios…', 'anacosta'],
+  ['Rita Lopes', 'fotógrafa de produto', 'Fotografo produtos e espaços para pequenos negócios…', 'ritalopes'],
+  ['Tiago Reis', 'social media', 'Cuido das redes sociais de pequenos negócios…', 'tiagoreis'],
+  ['Bruno Alves', 'desenvolvedor web', 'Faço sites rápidos e fáceis de atualizar…', 'brunoalves'],
+];
+const EXEMPLO = EXEMPLOS[Math.floor(Math.random() * EXEMPLOS.length)];
+const exemplo = () => { const br = S.definicoes.lingua === 'pt-BR'; const [nome, oficio, bio, dominio] = EXEMPLO;
+  return { nome, oficio, bio, site: `${dominio}${br ? '.com.br' : '.pt'}`, telefone: br ? '(11) 91234-5678' : '912 345 678' }; };
+const camposVoce = (erro = '') => `${campoDef('nome', 'O seu nome', `autocomplete="name" maxlength="80" placeholder="${exemplo().nome}"`, 'Assina as mensagens e aparece na proposta.', erro)}
+  ${campoDef('profissao', 'O que faz', `maxlength="80" placeholder="${exemplo().oficio}"`, `<span id="frase-oficio">${esc(fraseOficio())}</span>`)}`;
 // A frase com que a primeira mensagem apresenta quem a escreve.
-const fraseOficio = () => { const nome = S.definicoes.nome.trim() || 'Ana Costa'; const of = S.definicoes.profissao.trim().replace(/[.\s]+$/, '') || 'designer de sites'; return `Escreva como se apresenta numa frase. Fica assim na primeira mensagem: “Sou ${nome}, ${of}.”`; };
+const fraseOficio = () => { const nome = S.definicoes.nome.trim() || exemplo().nome; const of = S.definicoes.profissao.trim().replace(/[.\s]+$/, '') || exemplo().oficio; return `Escreva como se apresenta numa frase. Fica assim na primeira mensagem: “Sou ${nome}, ${of}.”`; };
 const camposProposta = () => `${imagemDef('logo')}${corDef()}${imagemDef('foto')}
-  ${textoDef('bio', 'Quem é e como trabalha', 'A última página da proposta: como trabalha e o que a distingue. **Assim** fica a negrito.', 'maxlength="8000" placeholder="Desenho sites para pequenos negócios…"')}
+  ${textoDef('bio', 'Quem é e como trabalha', 'A última página da proposta: como trabalha e o que diferencia o seu trabalho. **Assim** fica a negrito.', `maxlength="8000" placeholder="${esc(exemplo().bio)}"`)}
   ${textoDef('termos', 'Termos e condições', 'Pagamento, direitos, revisões. Fica igual em todas as propostas.', 'maxlength="8000"')}
-  <fieldset class="campo contactos-def"><legend>Contactos no rodapé</legend>${campoDef('site', 'Site ou portfólio', 'maxlength="160" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="anacosta.pt"')}${campoDef('email', 'E-mail', 'type="email" maxlength="160" autocomplete="email" spellcheck="false" placeholder="ola@anacosta.pt"')}${campoDef('telefone', 'Telefone', 'type="tel" maxlength="60" autocomplete="tel" placeholder="912 345 678"')}</fieldset>
+  <fieldset class="campo contactos-def"><legend>Contactos no rodapé</legend>${campoDef('site', 'Site ou portfólio', `maxlength="160" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="${exemplo().site}"`)}${campoDef('email', 'E-mail', `type="email" maxlength="160" autocomplete="email" spellcheck="false" placeholder="ola@${exemplo().site}"`)}${campoDef('telefone', 'Telefone', `type="tel" maxlength="60" autocomplete="tel" placeholder="${exemplo().telefone}"`)}</fieldset>
   ${alternarDef('moeda', MOEDAS.map((m) => [m, m]), 'Moeda dos valores')}`;
 const amostra = () => `<aside class="amostra-c" aria-label="Proposta de exemplo"><p>Assim fica a sua proposta</p><div class="previa amostra" tabindex="0"><div aria-hidden="true">${S.amostra || ''}</div></div></aside>`;
 function vistaDefinicoes() {
@@ -440,9 +450,9 @@ function vistaInicio() {
       <div class="campos-i">${imagemDef('logo')}${corDef()}${imagemDef('foto')}</div>${acoes('Continuar', 'Fazer depois')}`;
   } else if (p === 3) {
     miolo = `<h1>Textos da proposta</h1><p class="intro-i">Os termos já trazem um ponto de partida: leia e ajuste ao seu trabalho.</p>
-      <div class="campos-i">${textoDef('bio', 'Quem é e como trabalha', 'A última página da proposta: como trabalha e o que a distingue. **Assim** fica a negrito.', 'maxlength="8000" placeholder="Desenho sites para pequenos negócios…"')}
+      <div class="campos-i">${textoDef('bio', 'Quem é e como trabalha', 'A última página da proposta: como trabalha e o que diferencia o seu trabalho. **Assim** fica a negrito.', `maxlength="8000" placeholder="${esc(exemplo().bio)}"`)}
       ${textoDef('termos', 'Termos e condições', 'Pagamento, direitos, revisões. Fica igual em todas as propostas.', 'maxlength="8000"')}
-      <fieldset class="campo contactos-def"><legend>Contactos no rodapé</legend>${campoDef('site', 'Site ou portfólio', 'maxlength="160" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="anacosta.pt"')}${campoDef('email', 'E-mail', 'type="email" maxlength="160" autocomplete="email" spellcheck="false" placeholder="ola@anacosta.pt"')}${campoDef('telefone', 'Telefone', 'type="tel" maxlength="60" autocomplete="tel" placeholder="912 345 678"')}</fieldset>
+      <fieldset class="campo contactos-def"><legend>Contactos no rodapé</legend>${campoDef('site', 'Site ou portfólio', `maxlength="160" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="${exemplo().site}"`)}${campoDef('email', 'E-mail', `type="email" maxlength="160" autocomplete="email" spellcheck="false" placeholder="ola@${exemplo().site}"`)}${campoDef('telefone', 'Telefone', `type="tel" maxlength="60" autocomplete="tel" placeholder="${exemplo().telefone}"`)}</fieldset>
       ${alternarDef('moeda', MOEDAS.map((m) => [m, m]), 'Moeda dos valores')}</div>${acoes('Continuar', 'Fazer depois')}`;
   } else {
     const vazia = !S.negocios.length; const nome = d.nome.trim().split(/\s+/)[0];
@@ -557,7 +567,7 @@ async function agir(n, caminho, corpo, texto, metodo = 'POST') {
     avisar(texto(x.negocio), async () => { try { const y = await api('POST', `/negocios/${n.id}/anular`, { antes, evento }); S.novaPeca = null; animado(() => { receber(y); desenhar(); }); } catch (e) { falha(e); } });
   } catch (e) { falha(e); }
 }
-const mudarEtapa = (n, e) => { if (n.etapa !== e) agir(n, '/etapa', { etapa: e }, (x) => (n.arquivado ? `${x.nome} saiu do arquivo e está em ${ETAPAS[e]}` : e === 5 ? `${x.nome} é cliente` : `${x.nome} passou para ${ETAPAS[e]}`)); };
+const mudarEtapa = (n, e) => { if (n.etapa !== e) agir(n, '/etapa', { etapa: e }, (x) => (n.arquivado ? `${x.nome} saiu do arquivo e está em ${ETAPAS[e]}` : e === 5 ? `${x.nome} agora é cliente. Parabéns!` : `${x.nome} passou para ${ETAPAS[e]}`)); };
 
 function ampliar(n, e) {
   const d = document.createElement('dialog'); d.className = 'ampliada'; d.setAttribute('aria-label', e.nota || `Print de ${n.nome}`);
@@ -655,7 +665,7 @@ document.addEventListener('click', async (ev) => {
   if (a === 'copiar') { const ok = await copiar($('[data-r="corpo"]').value); if (ok) { S.copiada = n.id; desenhar(); avisar('Mensagem copiada. Depois de a enviar, marque-a como enviada.'); } else avisar('O navegador não deixou copiar. Selecione o texto e copie à mão.', null, true); }
   if (a === 'enviada') agir(n, '/enviada', { canal: n.canal, corpo: $('[data-r="corpo"]').value }, (x) => (x.proxima_data ? `Registada. Próximo contacto: ${quando(x.proxima_data)}` : 'Mensagem registada'));
   if (a === 'repor') { await despejar(n.id); const r = { ...n.rascunhos }; delete r[n.canal]; try { receber(await api('PATCH', `/negocios/${n.id}`, { rascunhos: r })); desenhar(); } catch (e) { falha(e); } }
-  if (a === 'arquivar' || a === 'ativar') { const v = a === 'arquivar' ? !n.arquivado : false; const eraFicha = rota().id; await agir(n, '', { arquivado: v }, (x) => (v ? `${x.nome} foi para o arquivo` : `${x.nome} voltou aos negócios ativos`), 'PATCH'); if (eraFicha || v) ir(v ? `#/${rota().vista}` : `#/${rota().vista === 'arquivo' ? 'arquivo' : 'negocios'}`); }
+  if (a === 'arquivar' || a === 'ativar') { const v = a === 'arquivar' ? !n.arquivado : false; const eraFicha = rota().id; await agir(n, '', { arquivado: v }, (x) => (v ? `${x.nome} foi para o arquivo. Há muitos outros negócios à espera do seu trabalho.` : `${x.nome} voltou aos negócios ativos`), 'PATCH'); if (eraFicha || v) ir(v ? `#/${rota().vista}` : `#/${rota().vista === 'arquivo' ? 'arquivo' : 'negocios'}`); }
   if (a === 'analisar') { try { receber(await api('POST', `/negocios/${n.id}/analise`)); desenhar(); } catch (e) { falha(e); } }
   if (a === 'apagar') {
     if (!S.confirmar) { S.confirmar = true; b.lastChild.textContent = 'Confirmar: apagar de vez'; return; }
