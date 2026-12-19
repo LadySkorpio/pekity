@@ -51,6 +51,11 @@ CREATE TABLE IF NOT EXISTS definicoes (chave TEXT PRIMARY KEY, valor TEXT NOT NU
 const colunas = db.prepare('PRAGMA table_info(negocios)').all().map((c) => c.name);
 if (!colunas.includes('area')) db.exec(`ALTER TABLE negocios ADD COLUMN area TEXT NOT NULL DEFAULT ''`);
 if (!colunas.includes('proposta')) db.exec('ALTER TABLE negocios ADD COLUMN proposta TEXT');
+// Negócios vindos de uma rede social: qual rede e o endereço do perfil.
+if (!colunas.includes('rede')) db.exec(`ALTER TABLE negocios ADD COLUMN rede TEXT NOT NULL DEFAULT ''`);
+if (!colunas.includes('perfil')) db.exec(`ALTER TABLE negocios ADD COLUMN perfil TEXT NOT NULL DEFAULT ''`);
+// De onde é cada print colado: site, instagram, facebook, tiktok, linkedin, google, outro (vazio: não disse).
+if (!db.prepare('PRAGMA table_info(erros)').all().some((c) => c.name === 'origem')) db.exec(`ALTER TABLE erros ADD COLUMN origem TEXT NOT NULL DEFAULT ''`);
 // Uma análise interrompida pelo fecho da aplicação não fica a correr para sempre.
 db.exec(`UPDATE negocios SET analise_estado='falhou', analise_texto='A análise foi interrompida. Pode repeti-la.' WHERE analise_estado='a-correr'`);
 
@@ -61,7 +66,7 @@ for (const e of db.prepare('SELECT id, ficheiro FROM erros WHERE apagado=1').all
 }
 
 const agora = () => new Date().toISOString();
-const CAMPOS = new Set(['nome', 'url', 'dominio', 'local', 'email', 'instagram', 'telefone', 'etapa', 'arquivado', 'area', 'proxima_data', 'proxima_accao', 'canal', 'problema', 'notas', 'enviadas', 'rascunhos', 'proposta', 'exemplo', 'analise', 'analise_estado', 'analise_texto']);
+const CAMPOS = new Set(['nome', 'url', 'dominio', 'rede', 'perfil', 'local', 'email', 'instagram', 'telefone', 'etapa', 'arquivado', 'area', 'proxima_data', 'proxima_accao', 'canal', 'problema', 'notas', 'enviadas', 'rascunhos', 'proposta', 'exemplo', 'analise', 'analise_estado', 'analise_texto']);
 const abrir = (l) => l && { ...l, arquivado: Boolean(l.arquivado), exemplo: Boolean(l.exemplo), rascunhos: JSON.parse(l.rascunhos), proposta: l.proposta ? JSON.parse(l.proposta) : null, analise: l.analise ? JSON.parse(l.analise) : null };
 
 // Para o quadro: os clientes mais recentes ficam no topo de Fechado.
@@ -69,6 +74,7 @@ const LER = `SELECT *, (SELECT max(quando) FROM eventos WHERE negocio=negocios.i
 export const listar = () => db.prepare(LER + ' ORDER BY proxima_data IS NULL, proxima_data, id').all().map(abrir);
 export const obter = (id) => abrir(db.prepare(`${LER} WHERE id=?`).get(id));
 export const eventosDe = (id) => db.prepare('SELECT id, tipo, texto, corpo, quando FROM eventos WHERE negocio=? ORDER BY quando DESC, id DESC').all(id);
+export const porPerfil = (p) => abrir(db.prepare(`SELECT * FROM negocios WHERE lower(perfil)=lower(?) AND perfil<>''`).get(p));
 export const porDominio = (d) => abrir(db.prepare(`SELECT * FROM negocios WHERE dominio=? AND dominio<>''`).get(d));
 
 export function criar(dados) {
@@ -100,17 +106,17 @@ export function guardarPrint(negocio, home, quando = agora()) {
 }
 export const printsDe = (id) => db.prepare('SELECT id, quando, computador, telemovel FROM prints WHERE negocio=? ORDER BY quando DESC, id DESC').all(id)
   .map((p) => ({ ...p, computador: JSON.parse(p.computador), telemovel: JSON.parse(p.telemovel) }));
-export const errosDe = (id) => db.prepare('SELECT id, print, ecra, x, y, w, h, ficheiro, medida, nota, incluir, quando FROM erros WHERE negocio=? AND apagado=0 ORDER BY id').all(id)
+export const errosDe = (id) => db.prepare('SELECT id, print, ecra, x, y, w, h, ficheiro, medida, nota, incluir, origem, quando FROM erros WHERE negocio=? AND apagado=0 ORDER BY id').all(id)
   .map((e) => ({ ...e, incluir: Boolean(e.incluir) }));
 export function criarErro(negocio, e) {
   // Uma mensagem com muitos reparos lê-se como uma lista de defeitos: só os três primeiros entram sozinhos.
   const incluir = errosDe(negocio).filter((x) => x.incluir).length < 3;
-  return Number(db.prepare('INSERT INTO erros (negocio, print, ecra, x, y, w, h, ficheiro, medida, nota, incluir, quando) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
-    .run(negocio, e.print ?? null, e.ecra ?? null, e.x ?? null, e.y ?? null, e.w ?? null, e.h ?? null, e.ficheiro ?? null, e.medida ?? null, e.nota ?? '', Number(incluir), agora()).lastInsertRowid);
+  return Number(db.prepare('INSERT INTO erros (negocio, print, ecra, x, y, w, h, ficheiro, medida, nota, incluir, origem, quando) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)')
+    .run(negocio, e.print ?? null, e.ecra ?? null, e.x ?? null, e.y ?? null, e.w ?? null, e.h ?? null, e.ficheiro ?? null, e.medida ?? null, e.nota ?? '', Number(incluir), e.origem ?? '', agora()).lastInsertRowid);
 }
 export const erroExiste = (id, negocio) => Boolean(db.prepare('SELECT 1 FROM erros WHERE id=? AND negocio=?').get(id, negocio));
 export function gravarErro(id, m) {
-  for (const k of ['nota', 'incluir', 'apagado']) if (k in m) db.prepare(`UPDATE erros SET ${k}=? WHERE id=?`).run(typeof m[k] === 'boolean' ? Number(m[k]) : m[k], id);
+  for (const k of ['nota', 'incluir', 'apagado', 'origem']) if (k in m) db.prepare(`UPDATE erros SET ${k}=? WHERE id=?`).run(typeof m[k] === 'boolean' ? Number(m[k]) : m[k], id);
 }
 
 export function apagarCapturas(id) {

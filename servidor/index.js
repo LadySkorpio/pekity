@@ -6,7 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join, dirname, extname, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as d from './dados.js';
-import { normalizar, EnderecoRecusado } from './endereco.js';
+import { normalizar, perfilSocial, EnderecoRecusado } from './endereco.js';
 import { analisar, AnaliseImpossivel, fechar, abrir } from './analise.js';
 import { dataValida } from './datas.js';
 import { areaExiste } from '../publico/areas.js';
@@ -70,6 +70,9 @@ const EDITAVEIS = {
     return { tipo: v.tipo === 'identidade' ? 'identidade' : 'site', cliente: t('cliente', 120), servico: t('servico', 120), feito: t('feito', 8000), sobre: t('sobre', 8000), prazos: linhas('prazos', 'etapa', 'tempo'), prazoTotal: t('prazoTotal', 60), valores: linhas('valores', 'item', 'valor') };
   },
 };
+// O perfil fica guardado; no Instagram, também como contacto para enviar a mensagem por lá.
+const dadosDaRede = ({ rede, conta, perfil }, n = {}) => ({ rede, perfil, ...(rede === 'instagram' && !n.instagram ? { instagram: conta, canal: 'instagram' } : {}) });
+const ORIGENS = ['', 'site', 'instagram', 'facebook', 'tiktok', 'linkedin', 'google', 'outro'];
 const existente = (id) => { const n = d.obter(Number(id)); if (!n) throw new Erro(404, 'Este negócio já não existe.'); return n; };
 const completo = (id) => ({ negocio: d.obter(id), eventos: d.eventosDe(id), prints: d.printsDe(id), erros: d.errosDe(id) });
 const percentagem = (v) => { const n = Number(v); if (!(n >= 0 && n <= 100)) throw new Erro(400, 'Marca inválida.'); return n; };
@@ -97,6 +100,12 @@ const ROTAS = [
   ['POST', /^\/api\/negocios$/, (c) => {
     const area = EDITAVEIS.area(c.area ?? '');
     if (c.semSite) return completo(d.criar({ nome: EDITAVEIS.nome(c.nome), area }).id);
+    const social = perfilSocial(c.url);
+    if (social) {
+      const repetido = d.porPerfil(social.perfil);
+      if (repetido) return { ...completo(repetido.id), repetido: true };
+      return completo(d.criar({ nome: `${['instagram', 'tiktok'].includes(social.rede) ? '@' : ''}${social.conta}`.slice(0, 90), area, ...dadosDaRede(social) }).id);
+    }
     const { url, dominio } = normalizar(c.url);
     const repetido = d.porDominio(dominio);
     if (repetido) return { ...completo(repetido.id), repetido: true };
@@ -110,7 +119,12 @@ const ROTAS = [
     d.gravar(n.id, mudanca); return completo(n.id);
   }],
   ['POST', /^\/api\/negocios\/(\d+)\/site$/, (c, id) => {
-    const n = existente(id); const { url, dominio } = normalizar(c.url);
+    const n = existente(id); const social = perfilSocial(c.url);
+    if (social) {
+      const outro = d.porPerfil(social.perfil); if (outro && outro.id !== n.id) throw new Erro(409, `Esse perfil já está em ${outro.nome}.`);
+      d.gravar(n.id, dadosDaRede(social, n)); return completo(n.id);
+    }
+    const { url, dominio } = normalizar(c.url);
     const outro = d.porDominio(dominio); if (outro && outro.id !== n.id) throw new Erro(409, `Esse site já está em ${outro.nome}.`);
     d.gravar(n.id, { url, dominio, analise: null }); pedirAnalise(n.id); return completo(n.id);
   }],
@@ -165,12 +179,14 @@ const ROTAS = [
   ['POST', /^\/api\/negocios\/(\d+)\/imagens$/, async (b, id) => {
     const n = existente(id); const ficheiro = `${n.id}-print-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${tipoDeImagem(b)}`;
     await writeFile(join(d.CAPTURAS, ficheiro), b);
-    const novo = d.criarErro(n.id, { ficheiro }); return { ...completo(n.id), novo };
+    // Um print num negócio que só tem rede social é dessa rede; num negócio com site, de outra página do site.
+    const novo = d.criarErro(n.id, { ficheiro, origem: n.url ? 'site' : n.rede }); return { ...completo(n.id), novo };
   }, 'imagem'],
   ['PATCH', /^\/api\/negocios\/(\d+)\/erros\/(\d+)$/, (c, id, eid) => {
     const n = erroDe(id, eid); const m = {};
     if ('nota' in c) m.nota = texto(400)(c.nota);
     for (const k of ['incluir', 'apagado']) if (k in c) m[k] = Boolean(c[k]);
+    if ('origem' in c) { if (!ORIGENS.includes(c.origem)) throw new Erro(400, 'Origem inválida.'); m.origem = c.origem; }
     d.gravarErro(Number(eid), m); return completo(n.id);
   }],
   ['DELETE', /^\/api\/negocios\/(\d+)$/, (_, id) => { d.apagar(existente(id).id); return { ok: true }; }],

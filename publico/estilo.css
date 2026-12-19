@@ -353,3 +353,14 @@ body.a-comecar{grid-template-columns:minmax(0,1fr)}.a-comecar #barra{display:non
 .inicio .amostra-c>p{margin-bottom:12px}
 .inicio .amostra-c .previa{flex:1;min-height:0;height:auto;padding:0 0 36px;border:0;border-radius:0;background:none}
 @media (max-width:900px){.inicio.com-amostra{grid-template-columns:minmax(0,1fr)}.inicio .amostra-c{position:static;height:70dvh;border-left:0;border-top:1px solid #d3c2d1;padding:24px 20px 0}.coluna-i{padding:28px 20px 40px}.passos-i{gap:14px;flex-wrap:wrap}}
+
+/* Negócio vindo de uma rede social: os três passos para trazer um print. */
+.sem-foto.rede .passos-print{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:passo}
+.passos-print li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;counter-increment:passo}
+.passos-print li::before{content:counter(passo);display:grid;place-items:center;width:24px;height:24px;margin-right:6px;border-radius:50%;background:var(--folha);border:1px solid var(--linha);font-size:.8125rem;font-weight:600;color:var(--tinta-2)}
+.passos-print span{margin-right:6px}
+kbd{display:inline-block;min-width:1.9em;padding:1px 7px;border:1px solid var(--linha);border-bottom-width:2px;border-radius:5px;background:var(--folha);font-family:inherit;font-size:.8125rem;font-weight:500;line-height:1.5;text-align:center;color:var(--tinta)}
+/* De onde é cada print colado. */
+.origem-erro{grid-column:2;display:flex;align-items:center;gap:8px;font-size:.8125rem;color:var(--tinta-2)}
+.origem-erro select{width:auto;padding:4px 8px;font-size:.8125rem;color:var(--tinta)}
+.passos-print a.botao{text-decoration:none}

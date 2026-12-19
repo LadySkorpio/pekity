@@ -7,7 +7,14 @@ export const definirLingua = (l) => { brasil = l === 'pt-BR'; document.documentE
 export const noBrasil = () => brasil;
 
 // Da mais comprida para a mais curta, para "à espera de si" ganhar a "à espera".
+// "O vosso Instagram" e afins, nas mensagens sobre redes sociais.
+const REDES_BR = ['Instagram', 'Facebook', 'TikTok', 'LinkedIn'].flatMap((r) => [[`o vosso ${r}`, `o ${r} de vocês`], [`no vosso ${r}`, `no ${r} de vocês`]]);
 const TROCAS = [
+  ...REDES_BR, ['o vosso perfil no Google', 'o perfil de vocês no Google'], ['no vosso perfil no Google', 'no perfil de vocês no Google'],
+  ['a vossa presença online', 'a presença online de vocês'], ['na vossa presença online', 'na presença online de vocês'],
+  ['o que gostavam de conseguir', 'o que gostariam de conseguir'],
+  ['por isso a Pekity não o guarda sozinha', 'por isso a Pekity não salva o perfil sozinha'], ['depois marca e escreve como num site', 'depois você marca e escreve como em um site'],
+  ['Cole-o aqui', 'Cole aqui'], ['logótipo, fotografias, acessos', 'logo, fotos, acessos'],
   // Mensagens sugeridas: "vós" e "vosso" não se usam no Brasil.
   ['o vosso site', 'o site de vocês'], ['no vosso site', 'no site de vocês'], ['ao vosso site', 'ao site de vocês'],
   ['sobre o vosso site', 'sobre o site de vocês'], ['Procurei o vosso site', 'Procurei o site de vocês'],

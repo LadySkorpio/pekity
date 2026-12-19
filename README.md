@@ -16,6 +16,8 @@ Funciona só no seu computador. Não tem conta, não envia mensagens por si e n�
 
 **1. Guarda o site do negócio.** Cola o endereço e, em cerca de 15 segundos, a Pekity guarda a página inicial inteira, em computador e telemóvel, com a data. Mede também o básico (se tem HTTPS, se se lê bem no telemóvel, se o texto é pequeno demais) e sugere, sem decidir por si.
 
+O negócio só tem Instagram, Facebook, TikTok ou LinkedIn? Cola o endereço do perfil. As redes sociais não deixam programas abrir os perfis, por isso a Pekity guarda o perfil e mostra como colar um print. A mensagem fala da rede certa (“Estive a ver o vosso Instagram…”).
+
 <img src="docs/site-marcado.png" alt="A ficha de um restaurante, com o site no telemóvel e um botão cortado marcado a vermelho" width="900">
 
 **2. Marca o que pode melhorar, com o seu olhar.** Design, fotos, textos, ligação às redes sociais: arrasta sobre o site e escreve o que viu. Cada erro fica com a imagem recortada, pronta a anexar.

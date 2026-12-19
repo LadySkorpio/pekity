@@ -33,6 +33,35 @@ export function normalizar(entrada) {
   return { url: u.toString(), dominio: host.replace(/^www\./, '') };
 }
 
+// Redes sociais: a Pekity não as abre sozinha (pedem sessão iniciada e o robots.txt fecha-as a programas).
+// Guarda o perfil e pede um print à pessoa.
+export const REDES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', linkedin: 'LinkedIn' };
+const HOSTS_REDES = [[/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)(facebook|fb)\.com$/, 'facebook'], [/(^|\.)tiktok\.com$/, 'tiktok'], [/(^|\.)linkedin\.com$/, 'linkedin']];
+const RESERVADOS = { instagram: ['p', 'reel', 'reels', 'stories', 'explore', 'accounts', 'tv', 'direct'], facebook: ['groups', 'events', 'watch', 'share', 'story.php', 'photo', 'photo.php', 'reel', 'marketplace', 'login'] };
+const CONTA = /^[\p{L}\p{N}._-]{1,100}$/u;
+
+/** Se o endereço é de um perfil numa rede social, devolve { rede, conta, perfil }. Se não é de uma rede social, devolve null. */
+export function perfilSocial(entrada) {
+  let bruto = String(entrada || '').trim().replace(/\s+/g, '');
+  if (!bruto) return null;
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(bruto)) bruto = `https://${bruto}`;
+  let u; try { u = new URL(bruto); } catch { return null; }
+  const rede = HOSTS_REDES.find(([r]) => r.test(u.hostname.toLowerCase()))?.[1];
+  if (!rede) return null;
+  const partes = u.pathname.split('/').filter(Boolean).map((p) => decodeURIComponent(p));
+  let conta = ''; let perfil = '';
+  if (rede === 'instagram' && partes[0] && !RESERVADOS.instagram.includes(partes[0].toLowerCase())) { conta = partes[0]; perfil = `https://www.instagram.com/${conta}/`; }
+  if (rede === 'facebook') {
+    if (partes[0] === 'profile.php' && /^\d+$/.test(u.searchParams.get('id') || '')) { conta = u.searchParams.get('id'); perfil = `https://www.facebook.com/profile.php?id=${conta}`; }
+    else if (['pages', 'people'].includes(partes[0]) && partes[1]) { conta = partes[1]; perfil = `https://www.facebook.com/${partes.slice(0, 3).join('/')}`; }
+    else if (partes[0] && !RESERVADOS.facebook.includes(partes[0].toLowerCase())) { conta = partes[0]; perfil = `https://www.facebook.com/${conta}`; }
+  }
+  if (rede === 'tiktok' && partes[0]?.startsWith('@') && partes[0].length > 1) { conta = partes[0].slice(1); perfil = `https://www.tiktok.com/@${conta}`; }
+  if (rede === 'linkedin' && ['company', 'in', 'school', 'showcase'].includes(partes[0]) && partes[1]) { conta = partes[1]; perfil = `https://www.linkedin.com/${partes[0]}/${conta}/`; }
+  if (!conta || !CONTA.test(conta)) throw new EnderecoRecusado(`Cole o endereço do perfil no ${REDES[rede]}, não de uma publicação. Por exemplo: ${{ instagram: 'instagram.com/padaria', facebook: 'facebook.com/padaria', tiktok: 'tiktok.com/@padaria', linkedin: 'linkedin.com/company/padaria' }[rede]}.`);
+  return { rede, conta, perfil };
+}
+
 const cacheHosts = new Map();
 /** Impede que uma página analisada leve o navegador para a rede de casa. */
 export async function hostPublico(host) {

@@ -5,8 +5,12 @@ import { icone } from './icones.js';
 import { sugerir } from './mensagens.js';
 import { propostaDe, pontoDePartida, mudarCliente, paginasDaProposta, emFalta, numero, quantia, somaDe, MOEDAS, TERMOS_BASE, TERMOS_BASE_BR } from './proposta.js';
 
+// Redes sociais: a Pekity guarda o perfil, e a pessoa cola um print.
+const REDES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', linkedin: 'LinkedIn' };
+const ORIGENS = [['site', 'Site'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['linkedin', 'LinkedIn'], ['google', 'Google'], ['outro', 'Outro']];
+const noMac = /Mac/.test(navigator.platform);
 const ETAPAS = ['', 'A contactar', 'Enviado', 'Respondeu', 'Proposta', 'Fechado'];
-const VAZIAS = ['', 'Cole o endereço de um site para juntar o primeiro.', 'Quem já recebeu uma mensagem fica aqui.', 'Arraste para aqui quem respondeu.', 'Arraste para aqui quem recebeu uma proposta.', 'O seu primeiro cliente vai aparecer aqui.'];
+const VAZIAS = ['', 'Cole um site ou uma rede social para juntar o primeiro.', 'Quem já recebeu uma mensagem fica aqui.', 'Arraste para aqui quem respondeu.', 'Arraste para aqui quem recebeu uma proposta.', 'O seu primeiro cliente vai aparecer aqui.'];
 const $ = (s, e = document) => e.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const S = { negocios: [], definicoes: { nome: '', dias: 4, meta: 10, profissao: '', foto: '', logo: '', cor: '#3f5fe0', bio: '', termos: '', site: '', email: '', telefone: '', moeda: '€', lingua: 'pt-PT', configurado: false }, eventos: {}, provas: {}, carregado: false, erroCampo: '', semSite: false, novo: '', areaNova: '', areaAlvo: null, ecra: 'computador', versao: {}, aba: {}, marca: null, grande: false, aceso: null, copiada: null, novaPeca: null, previa: {}, aGerar: false, confirmar: false };
@@ -97,8 +101,8 @@ async function escolherArea(area) {
 function adicionar() {
   const s = S.semSite;
   return `<form class="adicionar" data-f="adicionar" novalidate>
-    <label for="novo">${s ? 'Nome do negócio' : 'Endereço do site'}</label>
-    <div class="campo-botao"><input id="novo" data-foco="novo" name="valor" autocomplete="off" spellcheck="false" ${s ? '' : 'inputmode="url" autocapitalize="off"'} value="${esc(S.novo)}" placeholder="${s ? 'Mercearia da Praça' : 'padaria.pt'}" ${S.erroCampo ? 'aria-invalid="true" aria-describedby="novo-erro"' : ''}>
+    <label for="novo">${s ? 'Nome do negócio' : 'Site ou rede social'}</label>
+    <div class="campo-botao"><input id="novo" data-foco="novo" name="valor" autocomplete="off" spellcheck="false" ${s ? '' : 'inputmode="url" autocapitalize="off"'} value="${esc(S.novo)}" placeholder="${s ? 'Mercearia da Praça' : `padaria${S.definicoes.lingua === 'pt-BR' ? '.com.br' : '.pt'} ou instagram.com/padaria`}" ${S.erroCampo ? 'aria-invalid="true" aria-describedby="novo-erro"' : ''}>
     <button class="botao">Adicionar</button></div>
     ${S.erroCampo ? `<p class="erro" id="novo-erro">${esc(S.erroCampo)}</p>` : ''}
     <div class="opcoes-novo">${botaoArea(S.areaNova, 'area-nova')}<button type="button" class="discreto" data-a="sem-site" aria-label="${s ? 'Tem site? Adicionar pelo endereço' : 'Não tem site? Adicionar pelo nome'}">${s ? 'Tem site?' : 'Não tem site?'}</button></div></form>`;
@@ -116,7 +120,7 @@ function vistaHoje(r) {
   const d = new Date(); const titulo = !S.negocios.length ? 'O primeiro cliente começa aqui' : conta === 0 ? 'Dia livre para novos clientes' : conta === 1 ? '1 contacto para hoje' : `${conta} contactos para hoje`;
   return `<div class="duas ${r.id ? 'com-ficha' : ''}"><div class="lista">${comPlano ? '<h2 class="agenda">Agenda</h2>' : `<h1>${titulo}</h1>${adicionar()}`}
     ${bloco('Atrasados', g.atrasados)}${bloco(`Hoje, ${semana(d)} ${d.getDate()}`, g.hoje)}${bloco('A seguir', g.seguir)}${bloco('Sem data', g.semData)}
-    ${!ativos().length ? '<p class="vazio">Cole o endereço de um negócio que podia mostrar-se melhor. A Pekity guarda a página inicial inteira, para marcar o que pode melhorar (design, fotos, textos ou redes sociais) e escrever a primeira mensagem.</p>' : ''}</div>
+    ${!ativos().length ? '<p class="vazio">Cole o site ou a rede social de um negócio que podia mostrar-se melhor. A Pekity guarda a página inicial inteira do site (de uma rede social, traz um print) para marcar o que pode melhorar e escrever a primeira mensagem.</p>' : ''}</div>
     ${aberto ? ficha(aberto, 'hoje') : comPlano ? plano(g) : ''}</div>`;
 }
 
@@ -178,9 +182,9 @@ function ficha(n, base) {
   if (S.grande) return estudio(n);
   return `<article class="ficha com-${aba}" data-id="${n.id}" aria-label="${esc(n.nome)}">
   <a class="volta" href="#/${base}">${icone('voltar')}${base === 'hoje' ? 'Hoje' : n.arquivado ? 'Arquivo' : 'Prospeções'}</a>
-  <header class="topo e${n.etapa} ${S.novaPeca === n.id ? 'cresce' : ''}"><button type="button" class="icone-area" popovertarget="areas" data-a="area" tabindex="-1" aria-hidden="true">${desenhoDaArea(n.area, 72)}</button><div class="titulo"><textarea class="nome-negocio" data-c="nome" data-foco="nome" aria-label="Nome do negócio" rows="1" maxlength="90" spellcheck="false">${esc(n.nome)}</textarea><p>${botaoArea(n.area, 'area', 'na-ficha')}${n.url && !n.exemplo ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.dominio)}${icone('fora', 15)}</a>` : n.dominio ? `<span>${esc(n.dominio)}</span>` : '<span>Sem site</span>'}${n.local ? `<span>${esc(n.local)}</span>` : ''}${n.exemplo ? '<span>Exemplo</span>' : ''}</p></div>${menu(n)}</header>
+  <header class="topo e${n.etapa} ${S.novaPeca === n.id ? 'cresce' : ''}"><button type="button" class="icone-area" popovertarget="areas" data-a="area" tabindex="-1" aria-hidden="true">${desenhoDaArea(n.area, 72)}</button><div class="titulo"><textarea class="nome-negocio" data-c="nome" data-foco="nome" aria-label="Nome do negócio" rows="1" maxlength="90" spellcheck="false">${esc(n.nome)}</textarea><p>${botaoArea(n.area, 'area', 'na-ficha')}${n.url && !n.exemplo ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.dominio)}${icone('fora', 15)}</a>` : n.perfil ? `<a href="${esc(n.perfil)}" target="_blank" rel="noopener noreferrer">${REDES[n.rede] || 'Perfil'}${icone('fora', 15)}</a>` : n.dominio ? `<span>${esc(n.dominio)}</span>` : '<span>Sem site</span>'}${n.local ? `<span>${esc(n.local)}</span>` : ''}${n.exemplo ? '<span>Exemplo</span>' : ''}</p></div>${menu(n)}</header>
   <ol class="etapas" aria-label="Etapa">${[1, 2, 3, 4, 5].map((e) => `<li><button type="button" class="e${e} ${e <= n.etapa ? 'feita' : ''}" data-a="etapa" data-e="${e}" data-foco="etapa${e}" ${e === n.etapa ? 'aria-current="step"' : ''}>${ETAPAS[e]}</button></li>`).join('')}</ol>
-  <div class="abas" role="tablist" aria-label="Partes da ficha">${ABAS.map(([v, t]) => `<button type="button" role="tab" id="aba-${v}" aria-controls="painel" aria-selected="${v === aba}" tabindex="${v === aba ? 0 : -1}" data-a="aba" data-v="${v}" data-foco="aba-${v}">${t}${v === 'site' && erros.length ? `<b aria-label="${erros.length} ${erros.length === 1 ? 'erro anotado' : 'erros anotados'}">${erros.length}</b>` : ''}</button>`).join('')}${aba === 'site' ? versao(n) : ''}</div>
+  <div class="abas" role="tablist" aria-label="Partes da ficha">${ABAS.map(([v, t]) => [v, v === 'site' && !n.url && n.perfil ? REDES[n.rede] || 'Perfil' : t]).map(([v, t]) => `<button type="button" role="tab" id="aba-${v}" aria-controls="painel" aria-selected="${v === aba}" tabindex="${v === aba ? 0 : -1}" data-a="aba" data-v="${v}" data-foco="aba-${v}">${t}${v === 'site' && erros.length ? `<b aria-label="${erros.length} ${erros.length === 1 ? 'erro anotado' : 'erros anotados'}">${erros.length}</b>` : ''}</button>`).join('')}${aba === 'site' ? versao(n) : ''}</div>
   <div class="painel" id="painel" role="tabpanel" aria-labelledby="aba-${aba}">${!S.eventos[n.id] ? '<div class="visor espera"></div>' : { site: mesa, mensagem: painelMensagem, proposta: painelProposta, dados: painelDados }[aba](n)}</div>
   </article>`;
 }
@@ -239,8 +243,21 @@ function visor(n, p) {
 function semPrint(n) {
   if (n.analise_estado === 'a-correr') return `<div class="visor espera"><p role="status">${esc(n.analise_texto)}…</p></div>`;
   const falhou = n.analise_estado === 'falhou';
+  if (!n.url && n.perfil) return painelRede(n);
   return `<div class="sem-foto"><div><h2>${falhou ? 'O site não abriu' : n.url ? 'Ainda sem imagem do site' : 'Sem site'}</h2><p>${falhou ? esc(n.analise_texto) : n.url ? 'Guarde a página inicial para marcar os erros por cima.' : 'Se encontrar um endereço, junte-o aqui. Também pode colar prints de outras páginas do negócio.'}</p></div>
   ${n.exemplo && n.url ? '' : `<form data-f="site" novalidate><label for="site">Endereço do site</label><div class="campo-botao"><input id="site" data-foco="site" name="valor" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="negocio.pt" value="${esc(n.dominio)}"><button class="botao claro">${falhou ? 'Tentar de novo' : 'Guardar o site'}</button></div></form>`}</div>`;
+}
+
+// Negócio vindo de uma rede social: a Pekity não abre o perfil sozinha, por isso explica como trazer um print.
+function painelRede(n) {
+  const r = REDES[n.rede] || 'perfil'; const tecla = (t) => t.map((k) => `<kbd>${k}</kbd>`).join('');
+  return `<div class="sem-foto rede"><div><h2>Print do ${r}</h2><p>O ${r} não deixa programas abrir os perfis, por isso a Pekity não o guarda sozinha. Traga um print: depois marca e escreve como num site.</p></div>
+  <ol class="passos-print">
+    <li><a class="botao claro" href="${esc(n.perfil)}" target="_blank" rel="noopener noreferrer">Abrir o perfil${icone('fora', 15)}</a></li>
+    <li><span>Faça o print</span>${noMac ? tecla(['Control', 'Shift', '⌘', '4']) : tecla(['Windows', 'Shift', 'S'])}</li>
+    <li><span>Cole-o aqui</span>${noMac ? tecla(['⌘', 'V']) : tecla(['Ctrl', 'V'])}</li>
+  </ol>
+  ${n.exemplo ? '' : `<form data-f="site" novalidate><label for="site">Também tem site?</label><div class="campo-botao"><input id="site" data-foco="site" name="valor" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="negocio${S.definicoes.lingua === 'pt-BR' ? '.com.br' : '.pt'}"><button class="botao claro">Guardar o site</button></div></form>`}</div>`;
 }
 
 /** Recorte do print à volta da marca, desenhado só com CSS. */
@@ -261,7 +278,7 @@ function listaErros(n) {
   const { erros } = provas(n); const usados = new Set(erros.map((e) => e.medida).filter(Boolean));
   const ideias = (n.analise?.problemas || []).filter((p) => !usados.has(p.id));
   return `<section class="erros"><div class="cabeca-seccao"><h2>Erros${erros.length ? ` <span>${erros.length}</span>` : ''}</h2>${printDe(n) ? '' : botaoPrints()}</div>
-  ${erros.length ? `<ol>${erros.map((e, i) => `<li class="erro-visto ${S.aceso === e.id ? 'aceso' : ''}" data-erro="${e.id}">${e.ficheiro || e.w ? `<button type="button" class="miniatura" data-a="${e.ficheiro ? 'ampliar' : 'ir-marca'}" data-e="${e.id}" aria-label="${e.ficheiro ? 'Ampliar o print' : 'Mostrar no site o erro'} ${i + 1}">${recorte(n, e)}</button>` : ''}<div class="nota"><b>${i + 1}</b><textarea data-nota="${e.id}" data-foco="nota-${e.id}" rows="1" maxlength="400" aria-label="Descrição do erro ${i + 1}" placeholder="O que está mal aqui?">${esc(e.nota)}</textarea><button type="button" class="so-icone" data-a="apagar-erro" data-e="${e.id}" aria-label="Apagar o erro ${i + 1}">${icone('apagar', 18)}</button></div></li>`).join('')}</ol>`
+  ${erros.length ? `<ol>${erros.map((e, i) => `<li class="erro-visto ${S.aceso === e.id ? 'aceso' : ''}" data-erro="${e.id}">${e.ficheiro || e.w ? `<button type="button" class="miniatura" data-a="${e.ficheiro ? 'ampliar' : 'ir-marca'}" data-e="${e.id}" aria-label="${e.ficheiro ? 'Ampliar o print' : 'Mostrar no site o erro'} ${i + 1}">${recorte(n, e)}</button>` : ''}<div class="nota"><b>${i + 1}</b><textarea data-nota="${e.id}" data-foco="nota-${e.id}" rows="1" maxlength="400" aria-label="Descrição do erro ${i + 1}" placeholder="O que pode melhorar aqui?">${esc(e.nota)}</textarea><button type="button" class="so-icone" data-a="apagar-erro" data-e="${e.id}" aria-label="Apagar o erro ${i + 1}">${icone('apagar', 18)}</button>${e.ficheiro ? `<label class="origem-erro"><span>Print de</span><select data-origem="${e.id}" aria-label="De onde é o print do erro ${i + 1}">${e.origem ? '' : '<option value="" selected>Escolher</option>'}${ORIGENS.map(([v, t]) => `<option value="${v}" ${e.origem === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}</div></li>`).join('')}</ol>`
     : `<p class="vazio">${printDe(n) ? 'Os erros que marcar aparecem aqui. Para mostrar outras páginas' : 'Para mostrar um erro'}, cole um print com ${/Mac/.test(navigator.platform) ? '⌘V' : 'Ctrl+V'} ou arraste o ficheiro para aqui.</p>`}
   ${ideias.length ? `<details class="ideias" ${S.ideias ? 'open' : ''}><summary>${ideias.length === 1 ? '1 sugestão da medição automática' : `${ideias.length} sugestões da medição automática`}</summary><ul>${ideias.map((p) => `<li><span><b>${esc(p.titulo)}</b>${esc(p.prova)}</span><button type="button" class="botao claro" data-a="juntar-ideia" data-v="${esc(p.id)}" aria-label="Juntar aos erros: ${esc(p.titulo)}">Juntar</button></li>`).join('')}</ul></details>` : ''}</section>`;
 }
@@ -281,7 +298,7 @@ function painelMensagem(n) {
   <div class="acoes"><button type="button" class="botao ${copiada ? 'claro' : ''}" data-a="copiar" data-foco="copiar">${icone(copiada ? 'certo' : 'copiar')}${copiada ? 'Copiada' : 'Copiar mensagem'}</button><button type="button" class="botao ${copiada ? '' : 'claro'}" data-a="enviada" data-foco="enviada">Marcar como enviada</button>
   ${n.rascunhos?.[n.canal] ? `<button type="button" class="discreto" data-a="repor">${icone('repor', 17)}Repor sugestão</button>` : ''}${destino && !n.exemplo ? `<a class="discreto" href="${esc(destino)}" ${ig ? 'target="_blank" rel="noopener noreferrer"' : ''}>${icone('fora', 17)}${ig ? 'Abrir perfil' : 'Abrir no e-mail'}</a>` : ''}</div>
   ${S.definicoes.nome ? '' : '<p class="dica">As mensagens saem sem assinatura. <a href="#/definicoes">Juntar o seu nome</a></p>'}</section>
-  <section class="referir"><div class="cabeca-seccao"><h2>Erros a referir</h2></div>${erros.length ? `<ul>${erros.map((e, i) => `<li><label><input type="checkbox" data-incluir="${e.id}" data-foco="incluir-${e.id}" ${e.incluir ? 'checked' : ''}>${e.ficheiro || e.w ? recorte(n, e) : ''}<span>${e.nota ? esc(e.nota) : `<em>Erro ${i + 1}, sem descrição</em>`}</span></label>${e.ficheiro || e.w ? `<button type="button" class="discreto" data-a="copiar-imagem" data-e="${e.id}" aria-label="Copiar a imagem do erro ${i + 1}">${icone('copiar', 16)}Copiar imagem</button>` : ''}</li>`).join('')}</ul>${comImagem.length ? `<button type="button" class="discreto" data-a="guardar-imagens">${icone('guardar', 17)}${comImagem.length === 1 ? 'Guardar a imagem' : `Guardar as ${comImagem.length} imagens`}</button>` : ''}` : `<p class="vazio">Os erros que marcar no site entram aqui e na mensagem.</p><button type="button" class="botao claro" data-a="aba" data-v="site">Ver o site</button>`}</section></div>`;
+  <section class="referir"><div class="cabeca-seccao"><h2>Erros a referir</h2></div>${erros.length ? `<ul>${erros.map((e, i) => `<li><label><input type="checkbox" data-incluir="${e.id}" data-foco="incluir-${e.id}" ${e.incluir ? 'checked' : ''}>${e.ficheiro || e.w ? recorte(n, e) : ''}<span>${e.nota ? esc(e.nota) : `<em>Erro ${i + 1}, sem descrição</em>`}</span></label>${e.ficheiro || e.w ? `<button type="button" class="discreto" data-a="copiar-imagem" data-e="${e.id}" aria-label="Copiar a imagem do erro ${i + 1}">${icone('copiar', 16)}Copiar imagem</button>` : ''}</li>`).join('')}</ul>${comImagem.length ? `<button type="button" class="discreto" data-a="guardar-imagens">${icone('guardar', 17)}${comImagem.length === 1 ? 'Guardar a imagem' : `Guardar as ${comImagem.length} imagens`}</button>` : ''}` : !n.url && n.perfil ? `<p class="vazio">Os pontos que marcar nos prints do ${REDES[n.rede] || 'perfil'} entram aqui e na mensagem.</p><button type="button" class="botao claro" data-a="aba" data-v="site">Juntar um print</button>` : `<p class="vazio">Os erros que marcar no site entram aqui e na mensagem.</p><button type="button" class="botao claro" data-a="aba" data-v="site">Ver o site</button>`}</section></div>`;
 }
 
 // ---------------------------------------------------------------- proposta
@@ -438,7 +455,7 @@ function vistaInicio() {
   if (p === 0) {
     const pais = (v, t, sub) => `<button type="button" class="pais" data-a="lingua" data-v="${v}" aria-pressed="${d.lingua === v}"><b>${t}</b><span>${sub}</span></button>`;
     miolo = `<h1>Boas-vindas à Pekity</h1>
-      <p class="intro-i">Junte os negócios que quer conquistar, marque o que pode melhorar nos sites deles, escreva a primeira mensagem e envie uma proposta em PDF com a sua marca.</p>
+      <p class="intro-i">Junte os negócios que quer conquistar, marque o que pode melhorar nos sites e redes sociais deles, escreva a primeira mensagem e envie uma proposta em PDF com a sua marca.</p>
       <p class="intro-i">Antes de começar, três passos rápidos para a proposta sair com o seu nome e não com o de outra pessoa.</p>
       <fieldset class="paises"><legend>Onde trabalha?</legend>${pais('pt-PT', 'Portugal', 'Textos em português de Portugal, valores em euros')}${pais('pt-BR', 'Brasil', 'Textos em português do Brasil, valores em reais')}</fieldset>
       ${acoes('Começar')}`;
@@ -727,6 +744,7 @@ document.addEventListener('change', async (ev) => {
   if (e.dataset.p) { const v = e.dataset.p.endsWith('.valor') ? numero(e.value) : null; if (v) { e.value = quantia(v); mudarProposta(n, (p) => porEm(p, e.dataset.p, e.value)); } return; }
   if ('versao' in e.dataset) { S.versao[n.id] = Number(e.value); S.marca = null; desenhar(); return; }
   if ('prints' in e.dataset) { juntarPrints(n, e.files); return; }
+  if (e.dataset.origem) { try { receber(await api('PATCH', `/negocios/${n.id}/erros/${e.dataset.origem}`, { origem: e.value })); S.copiada = null; desenhar(); if (n.rascunhos?.[n.canal]) avisar('O texto foi editado à mão e não mudou. Use Repor sugestão para o refazer.'); } catch (x) { falha(x); } return; }
   if (e.dataset.incluir) { try { receber(await api('PATCH', `/negocios/${n.id}/erros/${e.dataset.incluir}`, { incluir: e.checked })); S.copiada = null; desenhar(); if (n.rascunhos?.[n.canal]) avisar('O texto foi editado à mão e não mudou. Use Repor sugestão para o refazer.'); } catch (x) { falha(x); } return; }
   if (e.dataset.c === 'proxima_data') { if (e.validity.badInput) return; await despejar(n.id); try { const x = await api('PATCH', `/negocios/${n.id}`, { proxima_data: e.value || null }); if (rota().vista === 'hoje' && larga() && rota().id !== n.id) history.replaceState(null, '', `#/hoje/${n.id}`); animado(() => { receber(x); desenhar(); }); } catch (x) { falha(x); } }
   if (e.dataset.c === 'nome' && !e.value.trim()) e.value = n.nome;
