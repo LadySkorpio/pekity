@@ -11,7 +11,8 @@ import { analisar, AnaliseImpossivel, fechar, abrir } from './analise.js';
 import { dataValida } from './datas.js';
 import { areaExiste } from '../publico/areas.js';
 import { criarExemplos } from './exemplos.js';
-import { propostaDe, emFalta, somaDe, quantia, MOEDAS } from '../publico/proposta.js';
+import { propostaDe, emFalta, somaDe, quantia, MOEDAS, TIPOS as SERVICOS } from '../publico/proposta.js';
+import { OFICIOS, oficioDe } from '../publico/oficios.js';
 
 const PUBLICO = join(dirname(fileURLToPath(import.meta.url)), '..', 'publico');
 const PORTA = Number(process.env.PORT || 4173);
@@ -67,7 +68,7 @@ const EDITAVEIS = {
   proposta: (v) => {
     if (!v || typeof v !== 'object') throw new Erro(400, 'Proposta inválida.');
     const t = (k, max) => texto(max)(v[k] ?? ''); const linhas = (k, a, b) => { if (!Array.isArray(v[k]) || v[k].length > 40) throw new Erro(400, 'Proposta inválida.'); return v[k].map((x) => ({ [a]: texto(160)(x?.[a] ?? ''), [b]: texto(60)(x?.[b] ?? '') })); };
-    return { tipo: v.tipo === 'identidade' ? 'identidade' : 'site', cliente: t('cliente', 120), servico: t('servico', 120), feito: t('feito', 8000), sobre: t('sobre', 8000), prazos: linhas('prazos', 'etapa', 'tempo'), prazoTotal: t('prazoTotal', 60), valores: linhas('valores', 'item', 'valor') };
+    return { tipo: SERVICOS.some(([k]) => k === v.tipo) ? v.tipo : 'site', cliente: t('cliente', 120), servico: t('servico', 120), feito: t('feito', 8000), sobre: t('sobre', 8000), prazos: linhas('prazos', 'etapa', 'tempo'), prazoTotal: t('prazoTotal', 60), valores: linhas('valores', 'item', 'valor') };
   },
 };
 // O perfil fica guardado; no Instagram, também como contacto para enviar a mensagem por lá.
@@ -151,7 +152,7 @@ const ROTAS = [
     const antes = d.definicoes()[qual]; if (antes) rmSync(join(d.PERFIL, antes), { force: true }); d.definir(qual, ''); return { definicoes: d.definicoes() };
   }],
   ['POST', /^\/api\/negocios\/(\d+)\/proposta$/, async (_, id) => {
-    const n = existente(id); const p = propostaDe(n); const falta = emFalta(p); if (falta.length) throw new Erro(400, `Falta ${falta[0][1]}.`);
+    const n = existente(id); const p = propostaDe(n, oficioDe(d.definicoes().oficio).proposta); const falta = emFalta(p); if (falta.length) throw new Erro(400, `Falta ${falta[0][1]}.`);
     const perfil = d.definicoes(); const pdf = await pdfDaProposta(p, perfil);
     // Descarregar várias vezes no mesmo dia, sem mudar o valor, é a mesma proposta.
     const registo = `Proposta em PDF, ${perfil.moeda} ${quantia(somaDe(p))}`; const ultimo = d.eventosDe(n.id)[0];
@@ -202,6 +203,7 @@ const ROTAS = [
     if ('moeda' in c) { if (!MOEDAS.includes(c.moeda)) throw new Erro(400, 'Moeda inválida.'); d.definir('moeda', c.moeda); }
     if ('lingua' in c) { if (!['pt-PT', 'pt-BR'].includes(c.lingua)) throw new Erro(400, 'Língua inválida.'); d.definir('lingua', c.lingua); }
     if ('configurado' in c) d.definir('configurado', Boolean(c.configurado));
+    if ('oficio' in c) { if (!OFICIOS[c.oficio]) throw new Erro(400, 'Escolha um dos trabalhos da lista.'); d.definir('oficio', c.oficio); }
     if ('meta' in c) { const n = Number(c.meta); if (!(Number.isInteger(n) && n >= 1 && n <= 50)) throw new Erro(400, 'Escolha uma meta entre 1 e 50 negócios por semana.'); d.definir('meta', n); }
     return { definicoes: d.definicoes() };
   }],

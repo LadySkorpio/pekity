@@ -13,6 +13,11 @@ const TROCAS = [
   ...REDES_BR, ['o vosso perfil no Google', 'o perfil de vocês no Google'], ['no vosso perfil no Google', 'no perfil de vocês no Google'],
   ['a vossa presença online', 'a presença online de vocês'], ['na vossa presença online', 'na presença online de vocês'],
   ['o que gostavam de conseguir', 'o que gostariam de conseguir'],
+  ['Logótipos e marcas', 'Logos e marcas'], ['Textos gerais, que pode ajustar', 'Textos gerais, que você pode ajustar'],
+  ['quase não se vê', 'quase não aparece'], ['demora a abrir', 'demora para abrir'], ['de um sítio para outro', 'de um lugar para outro'],
+  ['não se percebe onde', 'não dá para entender onde'], ['que deixava o site', 'que deixaria o site'], ['como podia melhorar', 'como poderia melhorar'],
+  ['como podiam começar', 'como poderiam começar'], ['como se podiam mostrar melhor', 'como poderiam se mostrar melhor'],
+  ['acessos ao alojamento', 'acessos à hospedagem'], ['a Pekity guarda a página inicial inteira', 'a Pekity salva a página inicial inteira'], ['Fotografias para', 'Fotos para'], ['fotografias dos produtos', 'fotos dos produtos'],
   ['por isso a Pekity não o guarda sozinha', 'por isso a Pekity não salva o perfil sozinha'], ['depois marca e escreve como num site', 'depois você marca e escreve como em um site'],
   ['Cole-o aqui', 'Cole aqui'], ['logótipo, fotografias, acessos', 'logo, fotos, acessos'],
   // Mensagens sugeridas: "vós" e "vosso" não se usam no Brasil.

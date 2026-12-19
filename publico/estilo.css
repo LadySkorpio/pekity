@@ -364,3 +364,13 @@ kbd{display:inline-block;min-width:1.9em;padding:1px 7px;border:1px solid var(--
 .origem-erro{grid-column:2;display:flex;align-items:center;gap:8px;font-size:.8125rem;color:var(--tinta-2)}
 .origem-erro select{width:auto;padding:4px 8px;font-size:.8125rem;color:var(--tinta)}
 .passos-print a.botao{text-decoration:none}
+
+/* O trabalho principal: no primeiro ecrã, em Hoje para quem já usava, e em Definições. */
+.oficios{margin:28px 0 0;padding:0;border:0}
+.oficios legend{padding:0;margin-bottom:6px;font-size:1.0625rem;font-weight:600;color:var(--tinta)}
+.ajuda-oficio{margin:0 0 12px;color:var(--tinta-2);font-size:.875rem;max-width:56ch;text-wrap:pretty}
+.oficios-grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.oficio{padding:12px 14px;gap:2px;align-content:start}.oficio b{font-size:.9375rem}.oficio span{font-size:.8125rem;line-height:1.35}
+.oficios .erro{margin-top:10px}
+.pergunta-oficio{margin:4px 0 24px;padding:18px 20px 20px;border-radius:var(--r2);background:var(--fundo)}.pergunta-oficio .oficios{margin:0}
+.servico-p{width:auto;padding:6px 10px;font-weight:500}

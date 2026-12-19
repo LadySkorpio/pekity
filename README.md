@@ -93,7 +93,13 @@ Feche a Pekity, descarregue o zip novo e extraia-o por cima da pasta antiga. Os 
 
 <img src="docs/primeira-abertura.png" alt="A primeira abertura, no passo A sua marca, com a proposta de exemplo ao lado" width="900">
 
-Três passos rápidos, para a proposta sair com o seu nome:
+Primeiro, escolhe onde trabalha (Portugal ou Brasil) e o seu **trabalho principal**: design de sites, desenvolvimento web, social media, fotografia, identidade visual, product design ou outro. A Pekity adapta-se a ele:
+
+- **O que aparece primeiro:** quem faz social media, fotografia ou identidade visual começa pelas redes sociais; quem faz sites começa pelo site. Os dois funcionam sempre.
+- **As mensagens:** cada trabalho oferece o seu (“uma ideia de como podia ficar o feed”, “um exemplo de como ficariam os produtos com fotos profissionais”…).
+- **A proposta de partida:** site, identidade visual, gestão de redes sociais, sessão fotográfica, UX/UI ou desenvolvimento web. Em cada negócio pode trocar de serviço.
+
+Muda-se em **Definições** quando quiser. Depois, três passos rápidos para a proposta sair com o seu nome:
 
 1. **Sobre si:** o seu nome e o que faz ("designer de sites", "fotógrafa de produto", "social media", "desenvolvedor web"…). Entram na primeira mensagem.
 2. **A sua marca:** logótipo, cor e foto. Ao lado vê a proposta a mudar.

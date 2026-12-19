@@ -126,7 +126,7 @@ export function apagar(id) {
   db.prepare('DELETE FROM erros WHERE negocio=?').run(id); db.prepare('DELETE FROM negocios WHERE id=?').run(id); apagarCapturas(id); }
 
 export function definicoes() {
-  const base = { nome: '', dias: 4, meta: 10, profissao: '', foto: '', logo: '', cor: '#3f5fe0', bio: '', termos: '', site: '', email: '', telefone: '', moeda: '€', lingua: 'pt-PT', configurado: false };
+  const base = { nome: '', dias: 4, meta: 10, profissao: '', foto: '', logo: '', cor: '#3f5fe0', bio: '', termos: '', site: '', email: '', telefone: '', moeda: '€', lingua: 'pt-PT', oficio: '', configurado: false };
   for (const l of db.prepare('SELECT chave, valor FROM definicoes').all()) base[l.chave] = JSON.parse(l.valor);
   return base;
 }

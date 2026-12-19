@@ -36,11 +36,38 @@ const SERVICOS = {
     prazos: [['Análise do briefing', '1 hora'], ['Pesquisa de referências', '2 horas'], ['Sketches das primeiras versões', '3 dias'], ['Criação de duas versões', '3 dias'], ['Pesquisa de cores', '30 minutos'], ['Aplicação e criação de apresentação', '2 horas']].map(([etapa, tempo]) => ({ etapa, tempo })), prazoTotal: '6 dias (aproximadamente)',
     valores: [{ item: 'Criação de Identidade e materiais para impressão', valor: '' }],
   }),
+  // Textos sem palavras só de Portugal ou só do Brasil: a proposta segue para os dois.
+  redes: (n, nome) => ({
+    servico: 'Gestão de Redes Sociais',
+    feito: `Gestão das redes sociais de ${nome}, começando por uma análise dos perfis atuais e de referências do setor. O processo seguirá com a definição da linha editorial e do calendário de publicações, a criação dos conteúdos e o acompanhamento mensal dos resultados.\n\n${APROVACAO.replace('serão gerados os arquivos que ficarão', 'os conteúdos de cada mês ficarão')}`,
+    prazos: ['Análise dos perfis atuais', 'Linha editorial e calendário', 'Criação dos primeiros conteúdos', 'Publicação e acompanhamento'].map((etapa) => ({ etapa, tempo: '' })), prazoTotal: '',
+    valores: [{ item: 'Gestão mensal das redes sociais', valor: '' }],
+  }),
+  fotografia: (n, nome) => ({
+    servico: 'Sessão Fotográfica',
+    feito: `Sessão fotográfica para ${nome}, preparada a partir do briefing: o que fotografar, onde e com que estilo. Depois da sessão, as fotografias são selecionadas, tratadas e entregues em alta resolução, prontas para o site e para as redes sociais.`,
+    prazos: ['Briefing e preparação', 'Sessão fotográfica', 'Seleção e tratamento', 'Entrega das fotografias'].map((etapa) => ({ etapa, tempo: '' })), prazoTotal: '',
+    valores: [{ item: 'Sessão fotográfica e tratamento das fotografias', valor: '' }],
+  }),
+  ux: (n, nome) => ({
+    servico: 'UX/UI Design',
+    feito: `Melhoria da experiência ${n.url ? 'do site' : 'digital'} de ${nome}, começando por perceber quem usa e onde as pessoas têm dificuldades${n.url ? ' no site atual' : ''}. O processo seguirá com a organização das páginas e dos fluxos, a criação de wireframes, o design das interfaces e um protótipo navegável para aprovação.\n\n${APROVACAO}`,
+    prazos: [n.url ? 'Análise do briefing e do site atual' : 'Análise do briefing', 'Mapa das páginas e fluxos', 'Criação de wireframes', 'Design das interfaces', 'Protótipo e apresentação'].map((etapa) => ({ etapa, tempo: '' })), prazoTotal: '',
+    valores: [{ item: 'UX/UI design', valor: '' }],
+  }),
+  dev: (n, nome) => ({
+    servico: n.url ? 'Melhoria Técnica do Site' : 'Desenvolvimento de Site',
+    feito: `${n.url ? 'Melhoria técnica' : 'Desenvolvimento'} do site de ${nome}: ${n.url ? 'análise do site atual e correção do que o deixa lento ou inseguro, ' : ''}desenvolvimento das páginas, adaptação a qualquer dispositivo, preparação para aparecer no Google e publicação com tudo testado.`,
+    prazos: [n.url ? 'Análise técnica do site atual' : 'Análise do briefing', 'Desenvolvimento', 'Testes em vários dispositivos', 'Publicação'].map((etapa) => ({ etapa, tempo: '' })), prazoTotal: '',
+    valores: [{ item: n.url ? 'Melhoria técnica do site' : 'Desenvolvimento do site', valor: '' }],
+  }),
 };
+export const TIPOS = [['site', 'Site'], ['identidade', 'Identidade visual'], ['redes', 'Redes sociais'], ['fotografia', 'Fotografia'], ['ux', 'UX/UI'], ['dev', 'Desenvolvimento web']];
 // Enquanto o negócio só tem o domínio como nome, serve o nome que o site mostra.
 const nomeDe = (n) => (/^\S+\.[a-z]{2,}$/i.test(n.nome) && n.analise?.encontrado?.nome) || n.nome;
 export const pontoDePartida = (n, tipo = 'site', cliente = nomeDe(n)) => ({ tipo, ...SERVICOS[tipo](n, cliente) });
-export const propostaDe = (n) => n.proposta || { cliente: nomeDe(n), sobre: '', ...pontoDePartida(n) };
+/** A proposta guardada, ou a de partida no serviço de quem a escreve (tipo vem da profissão escolhida). */
+export const propostaDe = (n, tipo = 'site') => n.proposta || { cliente: nomeDe(n), sobre: '', ...pontoDePartida(n, SERVICOS[tipo] ? tipo : 'site') };
 /** Muda o cliente e, se o texto ainda for o de partida, também o nome dentro dele. */
 export function mudarCliente(n, p, cliente) {
   if (p.feito === pontoDePartida(n, p.tipo, p.cliente).feito) p.feito = pontoDePartida(n, p.tipo, cliente).feito;

@@ -21,7 +21,7 @@ const db = new DatabaseSync(join(PASTA, 'pekity.db'));
 // Só quatro entraram esta semana, para a meta semanal ficar a meio.
 db.exec("UPDATE negocios SET exemplo=0; UPDATE negocios SET criado=strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-20 days') WHERE nome NOT IN ('Oficina Bento', 'Ginásio Norte', 'Mercearia Lobo', 'Padaria Trigal')");
 // Uma designer inventada, com o perfil da proposta já preenchido.
-const PERFIL = { nome: 'Marta Ribeiro', profissao: 'designer de sites', configurado: true, cor: '#3f5fe0', termos: TERMOS_BASE, site: 'martaribeiro.example', email: 'ola@martaribeiro.example',
+const PERFIL = { nome: 'Marta Ribeiro', profissao: 'designer de sites', oficio: 'sites', configurado: true, cor: '#3f5fe0', termos: TERMOS_BASE, site: 'martaribeiro.example', email: 'ola@martaribeiro.example',
   bio: 'Desenho sites para pequenos negócios: cafés, clínicas, oficinas, lojas de bairro.\n\nTrabalho de perto com quem decide, do primeiro rascunho ao site publicado, e **explico cada escolha** em linguagem simples.' };
 const q = db.prepare('INSERT INTO definicoes (chave, valor) VALUES (?, ?) ON CONFLICT(chave) DO UPDATE SET valor = excluded.valor');
 for (const [k, v] of Object.entries(PERFIL)) q.run(k, JSON.stringify(v));

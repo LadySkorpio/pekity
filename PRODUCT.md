@@ -12,7 +12,7 @@ delegated: aplicação local em Node (sem framework), SQLite incluído no Node p
 ## Users
 Primeira utilizadora: a própria autora, designer com cerca de dez anos de experiência, que trabalha sozinha. Hoje controla tudo no Notion e angaria clientes por prospecção: procura negócios com sites mal feitos e envia uma proposta de site novo.
 
-Público da versão gratuita: profissionais criativos que trabalham por conta própria e prospetam negócios locais (designers, desenvolvedores, social media e fotógrafos), em português (Portugal e Brasil). Os textos da app não assumem profissão nem género, e motivam nos momentos que pesam: começar, receber resposta, fechar cliente e arquivar um "não".
+Público da versão gratuita: profissionais criativos que trabalham por conta própria e prospetam negócios locais (designers, desenvolvedores, social media e fotógrafos), em português (Portugal e Brasil). Os textos gerais não assumem profissão nem género (o que muda por profissão vem do trabalho principal escolhido), e motivam nos momentos que pesam: começar, receber resposta, fechar cliente e arquivar um "não".
 
 ## Product Purpose
 Reunir num só lugar o percurso que vai do site fraco ao cliente: guardar o negócio, ver o que está mal no site, escrever a mensagem, acompanhar a resposta e, mais tarde, propor e gerir o projeto.
@@ -72,5 +72,6 @@ Contraste e navegação por teclado segundo WCAG 2.2 AA. A autora vende qualidad
 ## Perfil, primeira abertura e língua
 
 - Nada na proposta é de uma pessoa em particular: nome, o que faz, logótipo, cor, foto, apresentação, termos, contactos e moeda vêm das Definições. A foto e o logótipo ficam em `perfil/`, dentro da pasta de dados.
+- Trabalho principal (desde a 1.0): uma só escolha, no primeiro ecrã, entre design de sites, desenvolvimento web, social media, fotografia, identidade visual, product design e outro. Muda o que aparece primeiro (site ou rede social), a oferta e as perguntas das mensagens, a proposta de partida e os exemplos. Nunca bloqueia: todos podem colar um site ou um perfil. Tudo vem de `publico/oficios.js`. Quem já usava antes da 1.0 responde uma vez em Hoje; até lá, fica como design de sites.
 - A primeira abertura guia por três passos (Sobre si, A sua marca, Textos da proposta), com a proposta de exemplo a mudar ao lado. Só o nome é obrigatório. No fim, escolhe-se começar com exemplos inventados ou com a lista vazia.
 - A interface está escrita em português de Portugal. Para o Brasil, `publico/lingua.js` troca vocabulário e expressões no texto da aplicação e nas mensagens sugeridas, sem tocar no que a pessoa escreveu nem nas páginas da proposta. Os termos de partida têm versão própria para o Brasil.
