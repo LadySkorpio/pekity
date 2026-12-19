@@ -116,7 +116,7 @@ function vistaHoje(r) {
   const d = new Date(); const titulo = !S.negocios.length ? 'O primeiro cliente começa aqui' : conta === 0 ? 'Dia livre para novos clientes' : conta === 1 ? '1 contacto para hoje' : `${conta} contactos para hoje`;
   return `<div class="duas ${r.id ? 'com-ficha' : ''}"><div class="lista">${comPlano ? '<h2 class="agenda">Agenda</h2>' : `<h1>${titulo}</h1>${adicionar()}`}
     ${bloco('Atrasados', g.atrasados)}${bloco(`Hoje, ${semana(d)} ${d.getDate()}`, g.hoje)}${bloco('A seguir', g.seguir)}${bloco('Sem data', g.semData)}
-    ${!ativos().length ? '<p class="vazio">Cole o endereço de um negócio com um site fraco. A Pekity guarda a página inicial inteira, para marcar por cima o que está mal e escrever a primeira mensagem.</p>' : ''}</div>
+    ${!ativos().length ? '<p class="vazio">Cole o endereço de um negócio que podia mostrar-se melhor. A Pekity guarda a página inicial inteira, para marcar o que pode melhorar (design, fotos, textos ou redes sociais) e escrever a primeira mensagem.</p>' : ''}</div>
     ${aberto ? ficha(aberto, 'hoje') : comPlano ? plano(g) : ''}</div>`;
 }
 
@@ -438,7 +438,7 @@ function vistaInicio() {
   if (p === 0) {
     const pais = (v, t, sub) => `<button type="button" class="pais" data-a="lingua" data-v="${v}" aria-pressed="${d.lingua === v}"><b>${t}</b><span>${sub}</span></button>`;
     miolo = `<h1>Boas-vindas à Pekity</h1>
-      <p class="intro-i">Junte os negócios que quer conquistar, marque o que está mal nos sites deles, escreva a primeira mensagem e envie uma proposta em PDF com a sua marca.</p>
+      <p class="intro-i">Junte os negócios que quer conquistar, marque o que pode melhorar nos sites deles, escreva a primeira mensagem e envie uma proposta em PDF com a sua marca.</p>
       <p class="intro-i">Antes de começar, três passos rápidos para a proposta sair com o seu nome e não com o de outra pessoa.</p>
       <fieldset class="paises"><legend>Onde trabalha?</legend>${pais('pt-PT', 'Portugal', 'Textos em português de Portugal, valores em euros')}${pais('pt-BR', 'Brasil', 'Textos em português do Brasil, valores em reais')}</fieldset>
       ${acoes('Começar')}`;

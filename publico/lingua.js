@@ -48,7 +48,7 @@ const TROCAS = [
   ['Erros a referir', 'Erros a mencionar'], ['preciso de saber', 'preciso saber'], ['assinalar um sítio', 'marcar um ponto'], ['para aqui', 'para cá'],
   ['Os negócios que vê são', 'Os negócios que você vê são'], ['custa a ler', 'é difícil de ler'], ['Desporto', 'Esportes'], ['Automóvel', 'Automotivo'],
   ['Juntar', 'Adicionar'], ['juntar', 'adicionar'], ['Escreva como se apresenta numa frase', 'Escreva como você se apresenta em uma frase'],
-  ['o que diferencia o seu trabalho', 'o que diferencia seu trabalho'], ['O seu primeiro cliente', 'Seu primeiro cliente'], ['à espera de si', 'esperando por você'],
+  ['o que diferencia o seu trabalho', 'o que diferencia seu trabalho'], ['O seu primeiro cliente', 'Seu primeiro cliente'], ['que podia mostrar-se melhor', 'que poderia se mostrar melhor'], ['à espera de si', 'esperando por você'],
   ['Cada negócio que guarda', 'Cada negócio que você salva'], ['à espera do seu trabalho', 'esperando pelo seu trabalho'],
   ['Prospeções', 'Prospecções'], ['prospeções', 'prospecções'], ['Prospeção', 'Prospecção'], ['prospeção', 'prospecção'],
   ['Pode mudar', 'Você pode mudar'], ['Antes de começar, três passos rápidos para a proposta sair com o seu nome', 'Antes de começar, três passos rápidos para a proposta sair com seu nome'],

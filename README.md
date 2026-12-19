@@ -4,7 +4,7 @@
 
 **Encontrar clientes para o seu trabalho, um negócio de cada vez.**
 
-A Pekity é uma app gratuita para Mac e Windows, feita para profissionais criativos (design, desenvolvimento, social media e fotografia) que procuram clientes entre pequenos negócios com sites fracos. Junta tudo num só sítio: o site guardado, os erros que marcou, a mensagem para enviar, o dia de voltar a escrever e a proposta em PDF com a sua marca.
+A Pekity é uma app gratuita para Mac e Windows, feita para profissionais criativos (design, desenvolvimento, social media e fotografia) que procuram clientes entre pequenos negócios que podiam mostrar-se melhor. Junta tudo num só sítio: o site guardado, os erros que marcou, a mensagem para enviar, o dia de voltar a escrever e a proposta em PDF com a sua marca.
 
 Funciona só no seu computador. Não tem conta, não envia mensagens por si e não manda os seus dados para lado nenhum.
 
@@ -18,7 +18,7 @@ Funciona só no seu computador. Não tem conta, não envia mensagens por si e n�
 
 <img src="docs/site-marcado.png" alt="A ficha de um restaurante, com o site no telemóvel e um botão cortado marcado a vermelho" width="900">
 
-**2. Marca o que está mal, com o seu olhar.** Arrasta sobre o site e escreve o que viu. Cada erro fica com a imagem recortada, pronta a anexar.
+**2. Marca o que pode melhorar, com o seu olhar.** Design, fotos, textos, ligação às redes sociais: arrasta sobre o site e escreve o que viu. Cada erro fica com a imagem recortada, pronta a anexar.
 
 **3. Escreve a primeira mensagem.** O texto parte dos erros que escolheu e muda com eles. Copia, envia pelo seu e-mail ou Instagram e marca como enviada: a Pekity agenda o dia de voltar a escrever.
 
