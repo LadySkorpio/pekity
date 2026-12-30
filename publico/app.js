@@ -24,7 +24,7 @@ async function escolherOficio(k) {
   if (S.definicoes.configurado && novo) avisar(`Pronto. A Pekity está adaptada a ${OFICIOS[k].nome.toLowerCase()}.`);
 }
 const ETAPAS = ['', 'A contactar', 'Enviado', 'Respondeu', 'Proposta', 'Fechado'];
-const VAZIAS = ['', 'Cole um site ou uma rede social para juntar o primeiro.', 'Quem já recebeu uma mensagem fica aqui.', 'Arraste para aqui quem respondeu.', 'Arraste para aqui quem recebeu uma proposta.', 'O seu primeiro cliente vai aparecer aqui.'];
+const VAZIAS = ['', 'Em Nova prospeção, cole um site ou uma rede social para juntar o primeiro.', 'Quem já recebeu uma mensagem fica aqui.', 'Arraste para aqui quem respondeu.', 'Arraste para aqui quem recebeu uma proposta.', 'O seu primeiro cliente vai aparecer aqui.'];
 const $ = (s, e = document) => e.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const S = { negocios: [], definicoes: { nome: '', dias: 4, meta: 10, profissao: '', foto: '', logo: '', cor: '#3f5fe0', bio: '', termos: '', site: '', email: '', telefone: '', moeda: '€', lingua: 'pt-PT', oficio: '', configurado: false }, eventos: {}, provas: {}, carregado: false, erroCampo: '', semSite: false, novo: '', areaNova: '', areaAlvo: null, ecra: 'computador', versao: {}, aba: {}, marca: null, grande: false, aceso: null, copiada: null, novaPeca: null, previa: {}, aGerar: false, confirmar: false };
@@ -108,7 +108,7 @@ function listaAreas(atual) {
 }
 async function escolherArea(area) {
   const alvo = S.areaAlvo; $('#areas').hidePopover();
-  if (!alvo) { S.areaNova = area; desenhar(); $('#novo').focus(); return; }
+  if (!alvo) { S.areaNova = area; desenharNova(); $('#novo').focus(); return; }
   await despejar(alvo); try { receber(await api('PATCH', `/negocios/${alvo}`, { area })); desenhar(); } catch (e) { falha(e); }
 }
 
@@ -122,6 +122,29 @@ function adicionar() {
     <div class="opcoes-novo">${botaoArea(S.areaNova, 'area-nova')}<button type="button" class="discreto" data-a="sem-site" aria-label="${rede ? (s ? 'Tem perfil ou site? Adicionar pelo endereço' : 'Não tem perfil? Adicionar pelo nome') : (s ? 'Tem site? Adicionar pelo endereço' : 'Não tem site? Adicionar pelo nome')}">${rede ? (s ? 'Tem perfil ou site?' : 'Não tem perfil?') : (s ? 'Tem site?' : 'Não tem site?')}</button></div></form>`;
 }
 
+// O botão está no topo de todos os ecrãs; o formulário vive numa janela à parte.
+const botaoNova = (classe = '') => `<button type="button" class="botao nova ${classe}" data-a="nova" data-foco="nova" aria-haspopup="dialog">${icone('juntar')}Nova prospeção</button>`;
+const topoVista = (titulo, extra = '') => `<div class="topo-v"><h1>${titulo}</h1>${botaoNova()}</div>${extra}`;
+function desenharNova() {
+  const j = $('#nova'); const act = document.activeElement; const foco = j.contains(act) && act.dataset.foco;
+  const meta = S.definicoes.meta || 10; const feitos = daSemana(); const porEnviar = ativos().filter((n) => n.etapa === 1).length;
+  const pontos = meta <= 20 ? `<span class="pontos-p" aria-hidden="true">${Array.from({ length: meta }, (_, i) => `<i class="${i < feitos ? 'cheio' : ''}"></i>`).join('')}</span>` : '';
+  $('.novos-p', j).innerHTML = `<div class="topo-p"><h2 id="titulo-nova">Nova prospeção</h2><button type="button" class="so-icone" data-a="fechar-nova" aria-label="Fechar">${icone('fechar')}</button></div>
+    <p class="meta-p">${pontos}<span>Esta semana: <b>${feitos} de ${meta}</b>${feitos >= meta ? '. Meta cumprida. Bom trabalho!' : ''}</span></p>
+    ${adicionar()}
+    <p class="dica">${porEnviar ? `${contar(porEnviar, 'negócio espera', 'negócios esperam')} pela primeira mensagem. Cada cliente começa aqui.` : 'Cada negócio que guarda pode ser o próximo cliente.'}</p>`;
+  traduzir(j); if (foco) $(`[data-foco="${foco}"]`, j)?.focus();
+}
+function abrirNova() {
+  const j = $('#nova'); if (j.open) return;
+  S.erroCampo = ''; desenharNova();
+  // Com a janela aberta, o resto da página fica inativo: a lista de áreas tem de estar dentro dela.
+  j.append($('#areas')); j.showModal(); $('#novo').focus();
+}
+$('#nova').addEventListener('close', () => { document.body.append($('#areas')); S.erroCampo = ''; $('[data-foco="nova"]')?.focus({ preventScroll: true }); });
+// Fecha ao carregar fora; com a lista de áreas aberta, o primeiro toque fecha só a lista.
+$('#nova').addEventListener('pointerdown', (e) => { if (e.target.id === 'nova' && !$('#areas').matches(':popover-open')) e.target.close(); });
+
 // ---------------------------------------------------------------- hoje
 function linha(n, sel, base) {
   const estado = n.analise_estado === 'a-correr' ? `${esc(n.analise_texto)}…` : esc(n.proxima_accao || ETAPAS[n.etapa]);
@@ -133,9 +156,9 @@ function vistaHoje(r) {
   const bloco = (t, l) => (l.length ? `<section><h2>${t}</h2><ul>${l.map((n) => linha(n, aberto?.id === n.id, 'hoje')).join('')}</ul></section>` : '');
   const d = new Date(); const titulo = !S.negocios.length ? 'O primeiro cliente começa aqui' : conta === 0 ? 'Dia livre para novos clientes' : conta === 1 ? '1 contacto para hoje' : `${conta} contactos para hoje`;
   const pergunta = S.definicoes.configurado && !S.definicoes.oficio ? `<section class="pergunta-oficio">${escolhaOficio('Qual é o seu trabalho principal?', 'A Pekity passa a adaptar ao seu trabalho as mensagens, a proposta e o que mostra primeiro. Pode mudar em Definições.')}</section>` : '';
-  return `<div class="duas ${r.id ? 'com-ficha' : ''}"><div class="lista">${comPlano ? `${pergunta}<h2 class="agenda">Agenda</h2>` : `<h1>${titulo}</h1>${pergunta}${adicionar()}`}
+  return `<div class="duas ${r.id ? 'com-ficha' : ''}"><div class="lista">${comPlano ? `${pergunta}<h2 class="agenda">Agenda</h2>` : topoVista(titulo, pergunta)}
     ${bloco('Atrasados', g.atrasados)}${bloco(`Hoje, ${semana(d)} ${d.getDate()}`, g.hoje)}${bloco('A seguir', g.seguir)}${bloco('Sem data', g.semData)}
-    ${!ativos().length ? `<p class="vazio">${of().comeca === 'rede' ? 'Cole a rede social ou o site de um negócio que podia mostrar-se melhor. De uma rede social, traga um print; de um site, a Pekity guarda a página inicial inteira. Depois marque o que pode melhorar e escreva a primeira mensagem.' : 'Cole o site ou a rede social de um negócio que podia mostrar-se melhor. A Pekity guarda a página inicial inteira do site (de uma rede social, traz um print) para marcar o que pode melhorar e escrever a primeira mensagem.'}</p>` : ''}</div>
+    ${!ativos().length ? `<p class="vazio">${of().comeca === 'rede' ? 'Em Nova prospeção, cole a rede social ou o site de um negócio que podia mostrar-se melhor. De uma rede social, traga um print; de um site, a Pekity guarda a página inicial inteira. Depois marque o que pode melhorar e escreva a primeira mensagem.' : 'Em Nova prospeção, cole o site ou a rede social de um negócio que podia mostrar-se melhor. A Pekity guarda a página inicial inteira do site (de uma rede social, traz um print) para marcar o que pode melhorar e escrever a primeira mensagem.'}</p>` : ''}</div>
     ${aberto ? ficha(aberto, 'hoje') : comPlano ? plano(g) : ''}</div>`;
 }
 
@@ -150,25 +173,19 @@ function plano(g) {
   const responder = g.vence.filter((n) => n.etapa === 3);
   const seguir = g.vence.filter((n) => n.etapa === 2 || n.etapa === 4).sort(porPeso);
   const primeiras = g.vence.filter((n) => n.etapa === 1);
-  const porEnviar = ativos().filter((n) => n.etapa === 1).length; const feitos = daSemana();
   // Cada frase na sua linha.
   const frase = responder.length ? [`${responder.length === 1 ? 'Uma pessoa respondeu' : `${responder.length} pessoas responderam`}!`, `Comece por ${responder.length === 1 ? 'ela' : 'elas'}.`]
     : seguir.length ? [`${contar(seguir.length, 'contacto', 'contactos')} à espera de seguimento.`]
       : primeiras.length ? [`${contar(primeiras.length, 'primeira mensagem', 'primeiras mensagens')} por enviar.`]
         : ['Vamos conquistar o próximo cliente?', 'Há negócios à espera de si.'];
-  const meta = S.definicoes.meta || 10;
-  // Uma só fila, pela ordem certa; o resto fica na agenda, para o campo dos novos estar sempre à vista.
+  // Uma só fila, pela ordem certa; o resto fica na agenda.
   const fila = [...responder, ...seguir, ...primeiras]; const mostrar = 4;
   const acao = (n) => (n.etapa === 3 ? 'Responder' : n.etapa === 1 ? 'Escrever' : 'Abrir');
-  const passos = fila.length ? [`<section class="etapa-p"><h3>Por onde começar</h3><ol>${fila.slice(0, mostrar).map((n) => `<li><a class="passo-p" href="#/hoje/${n.id}">${ladrilho(n, 44)}<span class="quem"><b>${esc(n.nome)}</b><span>${esc(n.proxima_accao || ETAPAS[n.etapa])}</span></span>${data(n)}<span class="ir">${acao(n)}${icone('voltar', 16)}</span></a></li>`).join('')}</ol>${fila.length > mostrar ? `<p class="mais-p">E mais ${fila.length - mostrar} na agenda, ao lado.</p>` : ''}</section>`] : [];
+  const passos = fila.length ? `<section class="etapa-p"><h3>Por onde começar</h3><ol>${fila.slice(0, mostrar).map((n) => `<li><a class="passo-p" href="#/hoje/${n.id}">${ladrilho(n, 44)}<span class="quem"><b>${esc(n.nome)}</b><span>${esc(n.proxima_accao || ETAPAS[n.etapa])}</span></span>${data(n)}<span class="ir">${acao(n)}${icone('voltar', 16)}</span></a></li>`).join('')}</ol>${fila.length > mostrar ? `<p class="mais-p">E mais ${fila.length - mostrar} na agenda, ao lado.</p>` : ''}</section>` : '';
   const proximo = g.seguir[0];
-  const pontos = meta <= 20 ? `<span class="pontos-p" aria-hidden="true">${Array.from({ length: meta }, (_, i) => `<i class="${i < feitos ? 'cheio' : ''}"></i>`).join('')}</span>` : '';
-  const novos = `<section class="novos-p ${passos.length ? '' : 'primeiro'}">
-    <div class="topo-p"><h3>Nova prospeção</h3><p class="meta-p">${pontos}<span>Esta semana: <b>${feitos} de ${meta}</b>${feitos >= meta ? '. Meta cumprida. Bom trabalho!' : ''}</span></p></div>
-    ${adicionar()}
-    <p class="dica">${porEnviar ? `${contar(porEnviar, 'negócio espera', 'negócios esperam')} pela primeira mensagem. ` : ''}${porEnviar ? 'Cada cliente começa aqui.' : 'Cada negócio que guarda pode ser o próximo cliente.'}</p></section>`;
-  return `<div class="plano"><p class="data-p">${semana(new Date())}, ${diaMes(new Date())}</p><h1>${frase.map((f) => `<span>${esc(f)}</span>`).join(' ')}</h1>${!passos.length && proximo ? `<p class="sub-p">O próximo contacto é ${esc(quando(proximo.proxima_data))}.</p>` : ''}
-    <div class="passos-p">${passos.length ? passos.join('') + novos : novos}</div></div>`;
+  const sub = passos ? '' : proximo ? `O próximo contacto é ${esc(quando(proximo.proxima_data))}.` : 'Cada negócio que guarda pode ser o próximo cliente.';
+  return `<div class="plano"><div class="topo-v"><p class="data-p">${semana(new Date())}, ${diaMes(new Date())}</p>${botaoNova()}</div><h1>${frase.map((f) => `<span>${esc(f)}</span>`).join(' ')}</h1>${sub ? `<p class="sub-p">${sub}</p>` : ''}
+    ${passos ? `<div class="passos-p">${passos}</div>` : ''}</div>`;
 }
 
 // ---------------------------------------------------------------- quadro
@@ -178,7 +195,7 @@ function cartao(n) {
 function vistaNegocios(r) {
   const n = negocio(r.id);
   if (n) return `<div class="so-ficha">${ficha(n, 'negocios')}</div>`;
-  return `<div class="quadro"><div class="cabeca"><h1>Prospeções</h1>${adicionar()}</div><div class="colunas">${[1, 2, 3, 4, 5].map((e) => {
+  return `<div class="quadro">${topoVista('Prospeções')}<div class="colunas">${[1, 2, 3, 4, 5].map((e) => {
     const l = ativos().filter((x) => x.etapa === e).sort(e === 5 ? porFecho : porData);
     return `<section class="coluna" data-etapa="${e}" aria-labelledby="c${e}"><h2 id="c${e}"><i class="e${e}"></i>${ETAPAS[e]}<span>${l.length}</span></h2><ul>${l.map(cartao).join('')}</ul>${l.length ? '' : `<p class="vazio">${VAZIAS[e]}</p>`}</section>`;
   }).join('')}</div></div>`;
@@ -196,7 +213,7 @@ function ficha(n, base) {
   if (S.grande && !printDe(n)) S.grande = false;
   if (S.grande) return estudio(n);
   return `<article class="ficha com-${aba}" data-id="${n.id}" aria-label="${esc(n.nome)}">
-  <a class="volta" href="#/${base}">${icone('voltar')}${base === 'hoje' ? 'Hoje' : n.arquivado ? 'Arquivo' : 'Prospeções'}</a>
+  <div class="linha-volta"><a class="volta" href="#/${base}">${icone('voltar')}${base === 'hoje' ? 'Hoje' : n.arquivado ? 'Arquivo' : 'Prospeções'}</a>${botaoNova('claro')}</div>
   <header class="topo e${n.etapa} ${S.novaPeca === n.id ? 'cresce' : ''}"><button type="button" class="icone-area" popovertarget="areas" data-a="area" tabindex="-1" aria-hidden="true">${desenhoDaArea(n.area, 72)}</button><div class="titulo"><textarea class="nome-negocio" data-c="nome" data-foco="nome" aria-label="Nome do negócio" rows="1" maxlength="90" spellcheck="false">${esc(n.nome)}</textarea><p>${botaoArea(n.area, 'area', 'na-ficha')}${n.url && !n.exemplo ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.dominio)}${icone('fora', 15)}</a>` : n.perfil ? `<a href="${esc(n.perfil)}" target="_blank" rel="noopener noreferrer">${REDES[n.rede] || 'Perfil'}${icone('fora', 15)}</a>` : n.dominio ? `<span>${esc(n.dominio)}</span>` : '<span>Sem site</span>'}${n.local ? `<span>${esc(n.local)}</span>` : ''}${n.exemplo ? '<span>Exemplo</span>' : ''}</p></div>${menu(n)}</header>
   <ol class="etapas" aria-label="Etapa">${[1, 2, 3, 4, 5].map((e) => `<li><button type="button" class="e${e} ${e <= n.etapa ? 'feita' : ''}" data-a="etapa" data-e="${e}" data-foco="etapa${e}" ${e === n.etapa ? 'aria-current="step"' : ''}>${ETAPAS[e]}</button></li>`).join('')}</ol>
   <div class="abas" role="tablist" aria-label="Partes da ficha">${ABAS.map(([v, t]) => [v, v === 'site' && !n.url && n.perfil ? REDES[n.rede] || 'Perfil' : t]).map(([v, t]) => `<button type="button" role="tab" id="aba-${v}" aria-controls="painel" aria-selected="${v === aba}" tabindex="${v === aba ? 0 : -1}" data-a="aba" data-v="${v}" data-foco="aba-${v}">${t}${v === 'site' && erros.length ? `<b aria-label="${erros.length} ${erros.length === 1 ? 'erro anotado' : 'erros anotados'}">${erros.length}</b>` : ''}</button>`).join('')}${aba === 'site' ? versao(n) : ''}</div>
@@ -373,7 +390,7 @@ async function descarregarProposta(n) {
 function vistaArquivo(r) {
   const n = negocio(r.id); if (n) return `<div class="so-ficha">${ficha(n, 'arquivo')}</div>`;
   const l = S.negocios.filter((x) => x.arquivado);
-  return `<div class="pagina"><h1>Arquivo</h1>${l.length ? `<ul class="arquivados">${l.map((x) => `<li style="view-transition-name:n${x.id}"><a class="linha" href="#/arquivo/${x.id}">${ladrilho(x, 48)}<span class="quem"><b>${esc(x.nome)}</b><span>Ficou em ${ETAPAS[x.etapa]}${x.enviadas ? `, com ${x.enviadas} ${x.enviadas === 1 ? 'mensagem enviada' : 'mensagens enviadas'}` : ''}</span></span></a><button type="button" class="botao claro" data-a="ativar" data-id="${x.id}">Voltar a ativar</button></li>`).join('')}</ul>` : '<p class="vazio">Quando um negócio não tiver interesse, arquive-o na ficha. Fica guardado aqui, fora da lista de hoje.</p>'}</div>`;
+  return `<div class="pagina">${topoVista('Arquivo')}${l.length ? `<ul class="arquivados">${l.map((x) => `<li style="view-transition-name:n${x.id}"><a class="linha" href="#/arquivo/${x.id}">${ladrilho(x, 48)}<span class="quem"><b>${esc(x.nome)}</b><span>Ficou em ${ETAPAS[x.etapa]}${x.enviadas ? `, com ${x.enviadas} ${x.enviadas === 1 ? 'mensagem enviada' : 'mensagens enviadas'}` : ''}</span></span></a><button type="button" class="botao claro" data-a="ativar" data-id="${x.id}">Voltar a ativar</button></li>`).join('')}</ul>` : '<p class="vazio">Quando um negócio não tiver interesse, arquive-o na ficha. Fica guardado aqui, fora da lista de hoje.</p>'}</div>`;
 }
 // ---------------------------------------------------------------- perfil (Definições e primeira abertura)
 // Cada campo guarda-se sozinho ao sair dele; a proposta de exemplo ao lado muda enquanto se escreve.
@@ -420,13 +437,13 @@ const camposProposta = () => `${imagemDef('logo')}${corDef()}${imagemDef('foto')
 const amostra = () => `<aside class="amostra-c" aria-label="Proposta de exemplo"><p>Assim fica a sua proposta</p><div class="previa amostra" tabindex="0"><div aria-hidden="true">${S.amostra || ''}</div></div></aside>`;
 function vistaDefinicoes() {
   const d = S.definicoes;
-  return `<div class="pagina pagina-def"><h1>Definições</h1><p class="guardado" aria-live="polite">${S.estadoDef || 'O que mudar fica guardado sozinho.'}</p>
+  return `<div class="pagina pagina-def">${topoVista('Definições')}<p class="guardado" aria-live="polite">${S.estadoDef || 'O que mudar fica guardado sozinho.'}</p>
   <div class="def-grelha"><div class="def-campos">
     <section><h2>Sobre si</h2><label class="campo"><span>Trabalho principal</span><select data-oficio data-foco="def-oficio">${S.definicoes.oficio ? '' : '<option value="" selected>Escolher</option>'}${ORDEM_OFICIOS.map((k) => `<option value="${k}" ${S.definicoes.oficio === k ? 'selected' : ''}>${OFICIOS[k].nome}</option>`).join('')}</select><small>Adapta as mensagens, a proposta de partida e o que aparece primeiro.</small></label>${camposVoce()}</section>
     <section><h2>Proposta</h2><p class="dica">O que aparece em todas as propostas. O resto preenche-se em cada negócio.</p>${camposProposta()}</section>
     <section><h2>Seguimento</h2>
       <label class="campo"><span>Dias úteis até voltar a escrever</span><input data-def="dias" data-foco="def-dias" type="number" min="1" max="30" value="${d.dias}"><small>Ao marcar uma mensagem como enviada, a Pekity agenda o próximo contacto.</small></label>
-      <label class="campo"><span>Meta semanal de prospeções</span><input data-def="meta" data-foco="def-meta" type="number" min="1" max="50" value="${d.meta}"><small>Quantos negócios novos quer juntar por semana. Aparece em Hoje, no bloco Nova prospeção.</small></label></section>
+      <label class="campo"><span>Meta semanal de prospeções</span><input data-def="meta" data-foco="def-meta" type="number" min="1" max="50" value="${d.meta}"><small>Quantos negócios novos quer juntar por semana. Aparece ao abrir Nova prospeção.</small></label></section>
     <p class="dica">Os dados e as imagens ficam só neste computador. A Pekity não envia nada a ninguém.</p>
   </div>${amostra()}</div></div>`;
 }
@@ -523,6 +540,7 @@ async function comecar(como) {
   if (como === 'exemplos') { S.aPreparar = true; desenhar(); try { S.negocios = (await api('POST', '/exemplos')).negocios; } catch (e) { S.aPreparar = false; desenhar(); falha(e); return; } }
   await guardarDef({ configurado: true }); S.aPreparar = false; S.passo = 0; S.amostra = '';
   location.hash = '#/hoje'; desenhar(); $('#vista').focus({ preventScroll: true });
+  if (!S.negocios.length) abrirNova(); // Lista vazia: o primeiro passo é juntar um negócio.
 }
 
 // ---------------------------------------------------------------- desenho
@@ -542,7 +560,7 @@ function desenhar() {
   $('#vista').innerHTML = inicio ? vistaInicio() : { hoje: vistaHoje, negocios: vistaNegocios, arquivo: vistaArquivo, definicoes: vistaDefinicoes }[r.vista](r);
   document.body.classList.toggle('em-grande', S.grande); document.body.classList.toggle('barra-fechada', barraFechada);
   for (const [s, t, l] of rolos) { const e = $(s); if (e && t != null && (!['.ficha', '.previa'].includes(s) || $('.ficha')?.dataset.id === fichaAntes)) { e.scrollTop = t; e.scrollLeft = l; } }
-  if (foco && !(mudou && foco === 'novo')) { const e = $(`[data-foco="${CSS.escape(foco)}"]`); if (e) { e.focus({ preventScroll: true }); if (sel && e.value === sel[2]) try { e.setSelectionRange(sel[0], sel[1]); } catch { /* idem */ } } }
+  if (foco && !$('#nova').contains(act)) { const e = $(`[data-foco="${CSS.escape(foco)}"]`); if (e) { e.focus({ preventScroll: true }); if (sel && e.value === sel[2]) try { e.setSelectionRange(sel[0], sel[1]); } catch { /* idem */ } } }
   const vd = $('.visor[data-rolo]'); if (vd && visorAntes?.chave === vd.dataset.rolo) vd.scrollTop = visorAntes.topo * vd.scrollHeight;
   const id = $('.ficha')?.dataset.id; const n = id && negocio(id);
   document.title = n && r.id ? `${n.nome} · pekity` : `${{ hoje: 'Hoje', negocios: 'Prospeções', arquivo: 'Arquivo', definicoes: 'Definições' }[r.vista]} · pekity`;
@@ -682,11 +700,13 @@ document.addEventListener('click', async (ev) => {
   if (a === 'tirar-imagem') { try { S.definicoes = (await api('DELETE', `/perfil/${b.dataset.v}`)).definicoes; desenhar(); agendarAmostra(); if (S.definicoes.configurado) avisar(b.dataset.v === 'foto' ? 'Foto tirada' : 'Logótipo tirado'); } catch (e) { falha(e); } return; }
   if (a === 'barra') { barraFechada = !barraFechada; try { localStorage.setItem('barra', barraFechada ? 'fechada' : 'aberta'); } catch { /* idem */ } animado(desenhar); }
   // O navegador abre a lista a seguir a este clique (popovertarget).
-  if (a === 'area') { S.areaAlvo = n?.id ?? null; const l = $('#areas'); l.className = n ? 'da-ficha' : ''; if (!l.matches(':popover-open')) l.innerHTML = listaAreas(n ? n.area : S.areaNova); traduzir(l); }
+  if (a === 'area') { S.areaAlvo = n?.id ?? null; const l = $('#areas'); l.className = n ? 'da-ficha' : ''; l.style.setProperty('--ate', n ? '100dvh' : `${Math.max(240, innerHeight - b.getBoundingClientRect().bottom - 18)}px`); if (!l.matches(':popover-open')) l.innerHTML = listaAreas(n ? n.area : S.areaNova); traduzir(l); }
 
   if (a === 'juntar-linha') juntarLinha(n, b.dataset.v);
   if (a === 'tirar-linha') { const { v, i } = b.dataset; mudarProposta(n, (p) => p[v].splice(Number(i), 1)); desenhar(); ($(`[data-a="tirar-linha"][data-v="${v}"][data-i="${i}"]`) || $(`[data-a="juntar-linha"][data-v="${v}"]`)).focus(); }
-  if (a === 'sem-site') { S.semSite = !S.semSite; S.erroCampo = ''; desenhar(); $('#novo').focus(); }
+  if (a === 'nova') { abrirNova(); return; }
+  if (a === 'fechar-nova') { $('#nova').close(); return; }
+  if (a === 'sem-site') { S.semSite = !S.semSite; S.erroCampo = ''; desenharNova(); $('#novo').focus(); }
   if (a === 'etapa') mudarEtapa(n, Number(b.dataset.e));
   if (a === 'aba') { $('#aviso').innerHTML = ''; S.aba[n.id] = b.dataset.v; S.marca = null; desenhar(); $(`#aba-${b.dataset.v}`)?.focus({ preventScroll: true }); }
   if (a === 'ecra') { S.ecra = b.dataset.v; S.marca = null; desenhar(); }
@@ -724,7 +744,7 @@ document.addEventListener('submit', async (ev) => {
   try {
     if (tipo === 'adicionar') {
       S.erroCampo = ''; const x = await api('POST', '/negocios', { area: S.areaNova, ...(S.semSite ? { semSite: true, nome: valor || '' } : { url: valor || '' }) });
-      S.novo = ''; S.areaNova = ''; receber(x); if (!S.semSite) S.aba[x.negocio.id] = 'site'; document.activeElement?.blur(); const v = rota().vista;
+      S.novo = ''; S.areaNova = ''; receber(x); if (!S.semSite) S.aba[x.negocio.id] = 'site'; $('#nova').close(); document.activeElement?.blur(); const v = rota().vista === 'hoje' ? 'hoje' : 'negocios';
       if (x.repetido) avisar(`${x.negocio.nome} já estava na lista`); ir(`#/${x.negocio.arquivado ? 'arquivo' : v}/${x.negocio.id}`);
     }
     if (tipo === 'site') { const id = f.closest('.ficha').dataset.id; S.aba[id] = 'site'; receber(await api('POST', `/negocios/${id}/site`, { url: valor || '' })); desenhar(); }
@@ -732,7 +752,7 @@ document.addEventListener('submit', async (ev) => {
     if (tipo === 'definicoes') { const d = new FormData(f); S.definicoes = (await api('PATCH', '/definicoes', { nome: d.get('nome'), dias: Number(d.get('dias')), meta: Number(d.get('meta')) })).definicoes; desenhar(); avisar('Definições guardadas'); }
   } catch (e) {
     b.disabled = false;
-    if (tipo === 'adicionar') { S.erroCampo = e.message; S.novo = valor; desenhar(); $('#novo').focus(); } else falha(e);
+    if (tipo === 'adicionar' && $('#nova').open) { S.erroCampo = e.message; S.novo = valor; desenharNova(); $('#novo').focus(); } else falha(e);
   }
 });
 
@@ -835,8 +855,8 @@ function largar(e) {
 document.addEventListener('pointerup', largar); document.addEventListener('pointercancel', largar);
 
 // Prints colados ou largados em qualquer sítio da ficha.
-document.addEventListener('paste', (e) => { const n = negocio($('.ficha')?.dataset.id); const f = [...(e.clipboardData?.files || [])].filter((x) => x.type.startsWith('image/')); if (!n || !f.length) return; e.preventDefault(); juntarPrints(n, f); });
-const comFicheiros = (e) => e.dataTransfer?.types.includes('Files') && $('.ficha[data-id]');
+document.addEventListener('paste', (e) => { if ($('#nova').open) return; const n = negocio($('.ficha')?.dataset.id); const f = [...(e.clipboardData?.files || [])].filter((x) => x.type.startsWith('image/')); if (!n || !f.length) return; e.preventDefault(); juntarPrints(n, f); });
+const comFicheiros = (e) => e.dataTransfer?.types.includes('Files') && !$('#nova').open && $('.ficha[data-id]');
 document.addEventListener('dragover', (e) => { if (!comFicheiros(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; document.body.classList.add('a-largar'); });
 document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('a-largar'); });
 document.addEventListener('focusin', (e) => { const k = e.target.dataset?.def || e.target.dataset?.imagem; if (k) folhaDoCampo(k); });
@@ -845,6 +865,7 @@ document.addEventListener('drop', (e) => { const z = e.target.closest?.('[data-l
 document.addEventListener('drop', (e) => { if (!comFicheiros(e) || !$('.ficha')) return; e.preventDefault(); document.body.classList.remove('a-largar'); juntarPrints(negocio($('.ficha').dataset.id), e.dataTransfer.files); });
 
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('#nova').open) return; // A janela fecha-se sozinha.
   if (e.key === 'Escape' && S.marca) { S.marca = null; desenhar(); $('[data-a="marcar"]')?.focus(); return; }
   if (e.key === 'Escape' && S.grande && !$('dialog[open]')) { S.grande = false; desenhar(); $('[data-a="grande"]')?.focus(); return; }
   if ('marcaNota' in (e.target.dataset || {}) && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit(); return; }

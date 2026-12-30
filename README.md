@@ -14,9 +14,11 @@ Funciona só no seu computador. Não tem conta, não envia mensagens por si e n�
 
 ## O que faz
 
-**1. Guarda o site ou a rede social do negócio.** Cola o endereço e, em cerca de 15 segundos, a Pekity guarda a página inicial inteira, em computador e telemóvel, com a data. Mede também o básico (se tem HTTPS, se se lê bem no telemóvel, se o texto é pequeno demais) e sugere, sem decidir por si.
+**1. Guarda o site ou a rede social do negócio.** Em **Nova prospeção**, o botão no topo de todos os ecrãs, cola o endereço e, em cerca de 15 segundos, a Pekity guarda a página inicial inteira, em computador e telemóvel, com a data. Mede também o básico (se tem HTTPS, se se lê bem no telemóvel, se o texto é pequeno demais) e sugere, sem decidir por si.
 
 O negócio só tem Instagram, Facebook, TikTok ou LinkedIn? Cola o endereço do perfil. As redes sociais não deixam programas abrir os perfis, por isso a Pekity guarda o perfil e mostra como colar um print. A mensagem fala da rede certa (“Estive a ver o vosso Instagram…”).
+
+<img src="docs/nova-prospecao.png" alt="A janela Nova prospeção, com o campo para o site ou a rede social, a área do negócio e a meta da semana" width="900">
 
 <img src="docs/site-marcado.png" alt="A ficha de um restaurante, com o site no telemóvel e um botão cortado marcado a vermelho" width="900">
 
@@ -28,7 +30,7 @@ O negócio só tem Instagram, Facebook, TikTok ou LinkedIn? Cola o endereço do 
 
 <img src="docs/mensagem.png" alt="A mensagem sugerida a partir do erro marcado, com a imagem do erro ao lado" width="900">
 
-**4. Diz-lhe por onde começar.** Hoje abre com o plano do dia: quem respondeu, quem espera pelo seguimento, os negócios novos e a meta da semana. O quadro mostra tudo por etapa: A contactar, Enviado, Respondeu, Proposta, Fechado.
+**4. Diz-lhe por onde começar.** Hoje abre com o plano do dia: quem respondeu, quem espera pelo seguimento e as primeiras mensagens por enviar. A meta da semana aparece em Nova prospeção. O quadro mostra tudo por etapa: A contactar, Enviado, Respondeu, Proposta, Fechado.
 
 <img src="docs/prospecoes.png" alt="O quadro de prospeções com as cinco etapas" width="900">
 

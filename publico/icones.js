@@ -15,6 +15,7 @@ const D = {
   barra: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9.500 5v14"/>',
   abrir: '<path d="M7 10l5 5 5-5"/>',
   juntar: '<path d="M12 5.500v13M5.500 12h13"/>',
+  fechar: '<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>',
   voltar: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   guardar: '<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 19.500h14"/>',
   marcar: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M12 9v6M9 12h6"/>',

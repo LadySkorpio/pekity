@@ -25,7 +25,7 @@ O percurso começa antes de existir um cliente. A ferramenta guarda o site do ne
 ## Operating Context
 - Uso diário e curto, ao computador. A autora dedica 4 a 7 horas por semana a este negócio.
 - Até 20 negócios em acompanhamento ao mesmo tempo.
-- Ao abrir, a primeira pergunta é: quem contactar hoje. O ecrã Hoje mostra o plano do dia: uma frase com a prioridade, a fila "Por onde começar" (quem respondeu, depois propostas e mensagens a repetir, por fim primeiras mensagens; no máximo quatro) e o bloco "Nova prospeção", com a meta da semana (10 negócios novos por omissão, muda-se em Definições, entre 1 e 50). Ao lado fica a agenda: atrasados, hoje e a seguir, ordenados pela mesma importância dentro de cada grupo. Nenhuma ficha abre sozinha.
+- Ao abrir, a primeira pergunta é: quem contactar hoje. O ecrã Hoje mostra o plano do dia: uma frase com a prioridade, a fila "Por onde começar" (quem respondeu, depois propostas e mensagens a repetir, por fim primeiras mensagens; no máximo quatro). O botão "Nova prospeção" está no topo de todos os ecrãs (desde a 1.1) e abre uma janela só com o formulário e a meta da semana (10 negócios novos por omissão, muda-se em Definições, entre 1 e 50). Ao lado fica a agenda: atrasados, hoje e a seguir, ordenados pela mesma importância dentro de cada grupo. Nenhuma ficha abre sozinha.
 - A secção com o quadro chama-se Prospeções. Cada prospeção é um negócio: nos textos, "negócio" continua a ser a palavra para cada um.
 - Canais de contacto: e-mail e mensagem directa no Instagram.
 - As mensagens são enviadas pela autora fora da ferramenta. A ferramenta prepara o texto e regista o envio; não envia nada.
