@@ -105,7 +105,9 @@ Cinco cores vivas sobre neutros tingidos de ameixa.
 - **Label** (500, 0.8125rem): rótulos de campos.
 
 ## Layout
-Barra de 212px, lista entre 384 e 460px, ficha até 1000px. No separador Site a ficha usa toda a largura, a capa encolhe para 76px e o site ocupa a altura que sobra. O quadro tem cinco colunas com 18px entre elas. Abaixo de 1120px vê-se a lista ou a ficha; abaixo de 800px a navegação passa para o fundo do ecrã.
+**The Um Só Topo Rule.** Todos os ecrãs começam com a mesma faixa: a 32px do topo, com 42px de altura (a do botão). À esquerda, onde se está (título, data ou "voltar"); à direita, "Nova prospeção", a 32px da margem, sempre no mesmo ponto. O logótipo e o título da lista ficam ao centro da mesma faixa. O conteúdo começa 40px abaixo, e o primeiro item do menu alinha com o primeiro título do conteúdo; na ficha são 32px, porque a capa é um bloco de cor. Em janelas baixas o intervalo desce para 32 e 24px; no telemóvel, 28 e 24px. Na app de Mac a faixa desce para 44px, por baixo dos botões da janela. Valores em `--topo`, `--faixa`, `--folga` e `--lado`; nunca acertar um ecrã à parte.
+
+Barra de 212px, lista entre 392 e 460px. O conteúdo vai até à margem do botão; dentro da ficha, os painéis param nos 1164px. Com menos de 600px no painel, os erros passam para baixo da mensagem. No separador Site a ficha usa toda a largura, a capa encolhe para 76px e o site ocupa a altura que sobra. O quadro tem cinco colunas com 18px entre elas. Abaixo de 1120px vê-se a lista ou a ficha; abaixo de 800px a navegação passa para o fundo do ecrã.
 
 ## Elevation & Depth
 Plano por defeito. **Shadow Vocabulary:** linha escolhida e cartões com sombra curta de ameixa; cartão sob o cursor `0 12px 24px -10px`; avisos e menus com a sombra mais funda.
@@ -114,8 +116,8 @@ Plano por defeito. **Shadow Vocabulary:** linha escolhida e cartões com sombra 
 Controlos com 6px, grupos com 10px, cartões e linhas da lista com 14px, imagens com 16px. Os ladrilhos arredondam 16% do lado.
 
 ## Components
-- **Botões:** primário em tinta, secundário com contorno de 1.5px. Altura 42px.
-- **Campos:** contorno fino, também quando a data está em atraso (só o texto fica vermelho); foco azul de 2.5px; erro em vermelho com texto por baixo.
+- **Botões:** primário em tinta, secundário com contorno de 1.5px. Altura 42px. Nas filas de Hoje, os botões têm todos a mesma largura, para as datas ficarem em coluna.
+- **Campos:** contorno fino, também quando a data está em atraso (só o texto fica vermelho); foco azul de 2.5px; erro em vermelho com texto por baixo. As listas de escolha usam a seta da app (`seta.svg`), não a do sistema.
 - **Navegação:** item atual em ameixa mais clara (#57304a), texto branco. A barra fecha para 68px com o botão do fundo: ficam os ícones, os números em pastilha clara e o nome ao passar o rato ou com o foco. A escolha é lembrada. No telemóvel não há botão.
 - **Capa da ficha (assinatura):** bloco na cor da etapa com o ícone da área a 72px, o nome e os dados; as etapas encaixam por baixo, a 4px, e fecham os cantos.
 - **Ações da mensagem:** ficam presas ao fundo da ficha enquanto a mensagem não cabe no ecrã. No telemóvel seguem o texto.

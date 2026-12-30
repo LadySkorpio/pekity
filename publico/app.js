@@ -124,7 +124,9 @@ function adicionar() {
 
 // O botão está no topo de todos os ecrãs; o formulário vive numa janela à parte.
 const botaoNova = (classe = '') => `<button type="button" class="botao nova ${classe}" data-a="nova" data-foco="nova" aria-haspopup="dialog">${icone('juntar')}Nova prospeção</button>`;
-const topoVista = (titulo, extra = '') => `<div class="topo-v"><h1>${titulo}</h1>${botaoNova()}</div>${extra}`;
+// O topo é o mesmo em todos os ecrãs: à esquerda onde se está, à direita o botão, sempre no mesmo sítio.
+const topoVista = (esquerda, classe = '') => `<div class="topo-v">${esquerda}${botaoNova(classe)}</div>`;
+const dataDeHoje = () => `<p class="data-p">${semana(new Date())}, ${diaMes(new Date())}</p>`;
 function desenharNova() {
   const j = $('#nova'); const act = document.activeElement; const foco = j.contains(act) && act.dataset.foco;
   const meta = S.definicoes.meta || 10; const feitos = daSemana(); const porEnviar = ativos().filter((n) => n.etapa === 1).length;
@@ -156,7 +158,7 @@ function vistaHoje(r) {
   const bloco = (t, l) => (l.length ? `<section><h2>${t}</h2><ul>${l.map((n) => linha(n, aberto?.id === n.id, 'hoje')).join('')}</ul></section>` : '');
   const d = new Date(); const titulo = !S.negocios.length ? 'O primeiro cliente começa aqui' : conta === 0 ? 'Dia livre para novos clientes' : conta === 1 ? '1 contacto para hoje' : `${conta} contactos para hoje`;
   const pergunta = S.definicoes.configurado && !S.definicoes.oficio ? `<section class="pergunta-oficio">${escolhaOficio('Qual é o seu trabalho principal?', 'A Pekity passa a adaptar ao seu trabalho as mensagens, a proposta e o que mostra primeiro. Pode mudar em Definições.')}</section>` : '';
-  return `<div class="duas ${r.id ? 'com-ficha' : ''}"><div class="lista">${comPlano ? `${pergunta}<h2 class="agenda">Agenda</h2>` : topoVista(titulo, pergunta)}
+  return `<div class="duas ${r.id ? 'com-ficha' : ''}"><div class="lista">${comPlano ? '<h2 class="agenda">Agenda</h2>' : larga() || aberto ? `<h1 class="agenda">${titulo}</h1>` : `${topoVista(dataDeHoje())}<h1>${titulo}</h1>`}${pergunta}
     ${bloco('Atrasados', g.atrasados)}${bloco(`Hoje, ${semana(d)} ${d.getDate()}`, g.hoje)}${bloco('A seguir', g.seguir)}${bloco('Sem data', g.semData)}
     ${!ativos().length ? `<p class="vazio">${of().comeca === 'rede' ? 'Em Nova prospeção, cole a rede social ou o site de um negócio que podia mostrar-se melhor. De uma rede social, traga um print; de um site, a Pekity guarda a página inicial inteira. Depois marque o que pode melhorar e escreva a primeira mensagem.' : 'Em Nova prospeção, cole o site ou a rede social de um negócio que podia mostrar-se melhor. A Pekity guarda a página inicial inteira do site (de uma rede social, traz um print) para marcar o que pode melhorar e escrever a primeira mensagem.'}</p>` : ''}</div>
     ${aberto ? ficha(aberto, 'hoje') : comPlano ? plano(g) : ''}</div>`;
@@ -184,7 +186,7 @@ function plano(g) {
   const passos = fila.length ? `<section class="etapa-p"><h3>Por onde começar</h3><ol>${fila.slice(0, mostrar).map((n) => `<li><a class="passo-p" href="#/hoje/${n.id}">${ladrilho(n, 44)}<span class="quem"><b>${esc(n.nome)}</b><span>${esc(n.proxima_accao || ETAPAS[n.etapa])}</span></span>${data(n)}<span class="ir">${acao(n)}${icone('voltar', 16)}</span></a></li>`).join('')}</ol>${fila.length > mostrar ? `<p class="mais-p">E mais ${fila.length - mostrar} na agenda, ao lado.</p>` : ''}</section>` : '';
   const proximo = g.seguir[0];
   const sub = passos ? '' : proximo ? `O próximo contacto é ${esc(quando(proximo.proxima_data))}.` : 'Cada negócio que guarda pode ser o próximo cliente.';
-  return `<div class="plano"><div class="topo-v"><p class="data-p">${semana(new Date())}, ${diaMes(new Date())}</p>${botaoNova()}</div><h1>${frase.map((f) => `<span>${esc(f)}</span>`).join(' ')}</h1>${sub ? `<p class="sub-p">${sub}</p>` : ''}
+  return `<div class="plano">${topoVista(dataDeHoje())}<h1>${frase.map((f) => `<span>${esc(f)}</span>`).join(' ')}</h1>${sub ? `<p class="sub-p">${sub}</p>` : ''}
     ${passos ? `<div class="passos-p">${passos}</div>` : ''}</div>`;
 }
 
@@ -195,7 +197,7 @@ function cartao(n) {
 function vistaNegocios(r) {
   const n = negocio(r.id);
   if (n) return `<div class="so-ficha">${ficha(n, 'negocios')}</div>`;
-  return `<div class="quadro">${topoVista('Prospeções')}<div class="colunas">${[1, 2, 3, 4, 5].map((e) => {
+  return `<div class="quadro">${topoVista('<h1>Prospeções</h1>')}<div class="colunas">${[1, 2, 3, 4, 5].map((e) => {
     const l = ativos().filter((x) => x.etapa === e).sort(e === 5 ? porFecho : porData);
     return `<section class="coluna" data-etapa="${e}" aria-labelledby="c${e}"><h2 id="c${e}"><i class="e${e}"></i>${ETAPAS[e]}<span>${l.length}</span></h2><ul>${l.map(cartao).join('')}</ul>${l.length ? '' : `<p class="vazio">${VAZIAS[e]}</p>`}</section>`;
   }).join('')}</div></div>`;
@@ -213,7 +215,7 @@ function ficha(n, base) {
   if (S.grande && !printDe(n)) S.grande = false;
   if (S.grande) return estudio(n);
   return `<article class="ficha com-${aba}" data-id="${n.id}" aria-label="${esc(n.nome)}">
-  <div class="linha-volta"><a class="volta" href="#/${base}">${icone('voltar')}${base === 'hoje' ? 'Hoje' : n.arquivado ? 'Arquivo' : 'Prospeções'}</a>${botaoNova('claro')}</div>
+  ${topoVista(`<a class="volta" href="#/${base}">${icone('voltar')}${base === 'hoje' ? 'Hoje' : n.arquivado ? 'Arquivo' : 'Prospeções'}</a>`, 'claro')}
   <header class="topo e${n.etapa} ${S.novaPeca === n.id ? 'cresce' : ''}"><button type="button" class="icone-area" popovertarget="areas" data-a="area" tabindex="-1" aria-hidden="true">${desenhoDaArea(n.area, 72)}</button><div class="titulo"><textarea class="nome-negocio" data-c="nome" data-foco="nome" aria-label="Nome do negócio" rows="1" maxlength="90" spellcheck="false">${esc(n.nome)}</textarea><p>${botaoArea(n.area, 'area', 'na-ficha')}${n.url && !n.exemplo ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.dominio)}${icone('fora', 15)}</a>` : n.perfil ? `<a href="${esc(n.perfil)}" target="_blank" rel="noopener noreferrer">${REDES[n.rede] || 'Perfil'}${icone('fora', 15)}</a>` : n.dominio ? `<span>${esc(n.dominio)}</span>` : '<span>Sem site</span>'}${n.local ? `<span>${esc(n.local)}</span>` : ''}${n.exemplo ? '<span>Exemplo</span>' : ''}</p></div>${menu(n)}</header>
   <ol class="etapas" aria-label="Etapa">${[1, 2, 3, 4, 5].map((e) => `<li><button type="button" class="e${e} ${e <= n.etapa ? 'feita' : ''}" data-a="etapa" data-e="${e}" data-foco="etapa${e}" ${e === n.etapa ? 'aria-current="step"' : ''}>${ETAPAS[e]}</button></li>`).join('')}</ol>
   <div class="abas" role="tablist" aria-label="Partes da ficha">${ABAS.map(([v, t]) => [v, v === 'site' && !n.url && n.perfil ? REDES[n.rede] || 'Perfil' : t]).map(([v, t]) => `<button type="button" role="tab" id="aba-${v}" aria-controls="painel" aria-selected="${v === aba}" tabindex="${v === aba ? 0 : -1}" data-a="aba" data-v="${v}" data-foco="aba-${v}">${t}${v === 'site' && erros.length ? `<b aria-label="${erros.length} ${erros.length === 1 ? 'erro anotado' : 'erros anotados'}">${erros.length}</b>` : ''}</button>`).join('')}${aba === 'site' ? versao(n) : ''}</div>
@@ -390,7 +392,7 @@ async function descarregarProposta(n) {
 function vistaArquivo(r) {
   const n = negocio(r.id); if (n) return `<div class="so-ficha">${ficha(n, 'arquivo')}</div>`;
   const l = S.negocios.filter((x) => x.arquivado);
-  return `<div class="pagina">${topoVista('Arquivo')}${l.length ? `<ul class="arquivados">${l.map((x) => `<li style="view-transition-name:n${x.id}"><a class="linha" href="#/arquivo/${x.id}">${ladrilho(x, 48)}<span class="quem"><b>${esc(x.nome)}</b><span>Ficou em ${ETAPAS[x.etapa]}${x.enviadas ? `, com ${x.enviadas} ${x.enviadas === 1 ? 'mensagem enviada' : 'mensagens enviadas'}` : ''}</span></span></a><button type="button" class="botao claro" data-a="ativar" data-id="${x.id}">Voltar a ativar</button></li>`).join('')}</ul>` : '<p class="vazio">Quando um negócio não tiver interesse, arquive-o na ficha. Fica guardado aqui, fora da lista de hoje.</p>'}</div>`;
+  return `<div class="pagina">${topoVista('<h1>Arquivo</h1>')}${l.length ? `<ul class="arquivados">${l.map((x) => `<li style="view-transition-name:n${x.id}"><a class="linha" href="#/arquivo/${x.id}">${ladrilho(x, 48)}<span class="quem"><b>${esc(x.nome)}</b><span>Ficou em ${ETAPAS[x.etapa]}${x.enviadas ? `, com ${x.enviadas} ${x.enviadas === 1 ? 'mensagem enviada' : 'mensagens enviadas'}` : ''}</span></span></a><button type="button" class="botao claro" data-a="ativar" data-id="${x.id}">Voltar a ativar</button></li>`).join('')}</ul>` : '<p class="vazio">Quando um negócio não tiver interesse, arquive-o na ficha. Fica guardado aqui, fora da lista de hoje.</p>'}</div>`;
 }
 // ---------------------------------------------------------------- perfil (Definições e primeira abertura)
 // Cada campo guarda-se sozinho ao sair dele; a proposta de exemplo ao lado muda enquanto se escreve.
@@ -437,7 +439,7 @@ const camposProposta = () => `${imagemDef('logo')}${corDef()}${imagemDef('foto')
 const amostra = () => `<aside class="amostra-c" aria-label="Proposta de exemplo"><p>Assim fica a sua proposta</p><div class="previa amostra" tabindex="0"><div aria-hidden="true">${S.amostra || ''}</div></div></aside>`;
 function vistaDefinicoes() {
   const d = S.definicoes;
-  return `<div class="pagina pagina-def">${topoVista('Definições')}<p class="guardado" aria-live="polite">${S.estadoDef || 'O que mudar fica guardado sozinho.'}</p>
+  return `<div class="pagina pagina-def">${topoVista(`<h1>Definições</h1><p class="guardado" aria-live="polite">${S.estadoDef || 'O que mudar fica guardado sozinho.'}</p>`)}
   <div class="def-grelha"><div class="def-campos">
     <section><h2>Sobre si</h2><label class="campo"><span>Trabalho principal</span><select data-oficio data-foco="def-oficio">${S.definicoes.oficio ? '' : '<option value="" selected>Escolher</option>'}${ORDEM_OFICIOS.map((k) => `<option value="${k}" ${S.definicoes.oficio === k ? 'selected' : ''}>${OFICIOS[k].nome}</option>`).join('')}</select><small>Adapta as mensagens, a proposta de partida e o que aparece primeiro.</small></label>${camposVoce()}</section>
     <section><h2>Proposta</h2><p class="dica">O que aparece em todas as propostas. O resto preenche-se em cada negócio.</p>${camposProposta()}</section>
